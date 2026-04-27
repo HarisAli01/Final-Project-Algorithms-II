@@ -223,133 +223,51 @@
 
     .complexity { margin-top: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #0f141b; line-height: 1.5; }
 
-    .lecture-notes-wide {
-      margin-bottom: 12px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      background: linear-gradient(170deg, rgba(27, 39, 67, 0.82), rgba(15, 20, 27, 0.96));
+    /* Intro section */
+    .intro-section{margin:0 auto 14px;padding:0;}
+    .intro-card{
+      background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03));
+      border:1px solid rgba(255,255,255,0.10);border-radius:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);overflow:hidden;
     }
-
-    .lecture-notes-wide summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      cursor: pointer;
-      border-bottom: 1px solid var(--line);
+    .intro-header{
+      padding:14px 18px;display:flex;align-items:center;justify-content:space-between;
+      cursor:pointer;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.08);
     }
-
-    .lecture-notes-wide summary::-webkit-details-marker { display: none; }
-
-    .lecture-summary-title {
-      color: #ffffff;
-      font-size: 1.05rem;
-      font-weight: 700;
+    .intro-header h2{margin:0;font-size:16px;}
+    .intro-toggle{
+      background:rgba(106,169,255,0.14);border:1px solid rgba(106,169,255,0.25);
+      color:#6aa9ff;border-radius:8px;padding:4px 12px;font-size:11px;font-weight:600;cursor:pointer;
+      transition:background .15s;width:auto;
     }
-
-    .lecture-summary-pill {
-      border: 1px solid #3e5f9b;
-      border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 0.74rem;
-      color: #9bc0ff;
-      background: rgba(22, 35, 59, 0.9);
-      white-space: nowrap;
+    .intro-toggle:hover{background:rgba(106,169,255,0.22);}
+    .intro-body{padding:18px 20px;line-height:1.7;font-size:13px;overflow:hidden;max-height:5000px;transition:max-height .4s ease,padding .4s ease;}
+    .intro-body.collapsed{max-height:0!important;padding-top:0;padding-bottom:0;}
+    .intro-body h3{font-size:15px;color:#6aa9ff;margin:18px 0 6px;font-weight:700;}
+    .intro-body h3:first-child{margin-top:0;}
+    .intro-body p{margin:0 0 12px;color:var(--text);}
+    .math-inline{
+      display:inline-block;padding:1px 7px;background:rgba(106,169,255,0.08);
+      border-radius:5px;font-family:'Courier New',Courier,monospace;font-size:13px;color:#6aa9ff;
     }
-
-    .lecture-expand { display: inline-block; }
-    .lecture-collapse { display: none; }
-    .lecture-notes-wide[open] .lecture-expand { display: none; }
-    .lecture-notes-wide[open] .lecture-collapse { display: inline-block; }
-
-    .lecture-body { padding: 14px; }
-
-    .lecture-intro {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.55;
-      font-size: 0.92rem;
+    .key-concept{
+      border-radius:14px;border:1px solid rgba(100,240,200,0.15);
+      background:rgba(100,240,200,0.04);padding:14px 16px;margin:12px 0;
+      font-size:12.5px;line-height:1.65;
     }
-
-    .lecture-roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(160px, 1fr));
-      gap: 8px;
-      margin: 12px 0;
+    .key-concept .kc-title{font-weight:700;color:#64f0c8;margin-bottom:4px;font-size:13px;}
+    .warning-box{
+      border-radius:14px;border:1px solid rgba(255,92,122,0.15);
+      background:rgba(255,92,122,0.04);padding:14px 16px;margin:12px 0;
+      font-size:12.5px;line-height:1.65;
     }
-
-    .road-chip {
-      display: block;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px;
-      font-size: 0.82rem;
-      color: #dce5ef;
-      background: rgba(17, 24, 33, 0.82);
-      text-decoration: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
+    .warning-box .wb-title{font-weight:700;color:#ff5c7a;margin-bottom:4px;font-size:13px;}
+    .example-box{
+      border-radius:14px;border:1px solid rgba(106,169,255,0.15);
+      background:rgba(106,169,255,0.04);padding:14px 16px;margin:12px 0;
+      font-size:12.5px;line-height:1.65;
     }
-
-    .road-chip:hover {
-      border-color: var(--cyan);
-      background: rgba(33, 52, 82, 0.88);
-    }
-
-    .lecture-anchor {
-      scroll-margin-top: 100px;
-    }
-
-    .lecture-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(260px, 1fr));
-      gap: 10px;
-    }
-
-    .lecture-card {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px;
-      background: #111821;
-    }
-
-    .lecture-card h3 {
-      margin: 0 0 6px;
-      color: #ffffff;
-      font-size: 0.95rem;
-    }
-
-    .lecture-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
-
-    .lecture-deep {
-      margin-top: 10px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #111821;
-      padding: 10px;
-    }
-
-    .lecture-deep h3 {
-      margin: 0 0 6px;
-      color: #ffffff;
-      font-size: 0.95rem;
-    }
-
-    .lecture-deep p {
-      margin: 0 0 8px;
-      color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
-
-    .lecture-deep p:last-child { margin-bottom: 0; }
+    .example-box .eb-title{font-weight:700;color:#6aa9ff;margin-bottom:4px;font-size:13px;}
 
     @media (max-width: 980px) {
       .top-nav {
@@ -395,63 +313,119 @@
       <p class="objective">By the end of this visualization, you will understand how recursive splitting and strip checks reduce closest-pair search from O(n²) to O(n log n).</p>
     </section>
 
-    <details class="lecture-notes-wide" open>
-      <summary>
-        <span class="lecture-summary-title">Lecture Notes - Start Here</span>
-        <span class="lecture-summary-pill lecture-expand">Expand</span>
-        <span class="lecture-summary-pill lecture-collapse">Collapse</span>
-      </summary>
-      <div class="lecture-body">
-        <p class="lecture-intro">Use this as a classroom walkthrough before stepping the animation: understand where brute force is used, where divide-and-conquer gains speed, and why the strip check stays bounded.</p>
-
-        <div class="lecture-roadmap-grid">
-          <a class="road-chip" href="#cp-note-1">1. Why do we sort points by x-coordinate first?</a>
-          <a class="road-chip" href="#cp-note-2">2. What does splitting at the midpoint achieve?</a>
-          <a class="road-chip" href="#cp-note-3">3. How do left and right recursive calls cooperate?</a>
-          <a class="road-chip" href="#cp-note-4">4. Why do we take delta = min(deltaL, deltaR)?</a>
-          <a class="road-chip" href="#cp-note-5">5. Which points belong in the middle strip?</a>
-          <a class="road-chip" href="#cp-note-6">6. Why are only up to 7 neighbor checks needed?</a>
-          <a class="road-chip" href="#cp-note-7">7. How is the final closest distance selected?</a>
-          <a class="road-chip" href="#cp-note-8">8. How does this compare with brute-force O(n^2)?</a>
+    <div class="intro-section">
+      <div class="intro-card">
+        <div class="intro-header" id="introToggleBtn">
+          <h2>Lecture Notes — Start Here</h2>
+          <button class="intro-toggle" id="introToggleText">Expand</button>
         </div>
+        <div class="intro-body collapsed" id="introBody">
 
-        <div class="lecture-grid">
-          <article class="lecture-card lecture-anchor" id="cp-note-1">
-            <h3>Q1. Why do we sort points by x-coordinate first?</h3>
-            <p><strong>Answer:</strong> Sorting by x enables clean midpoint splitting for divide-and-conquer. Without this order, recursive partitioning and strip construction become inefficient.</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="cp-note-2">
-            <h3>Q2. What does splitting at the midpoint achieve?</h3>
-            <p><strong>Answer:</strong> It divides the set into two smaller independent subproblems, allowing recursive closest-pair search. This is the foundation of the O(n log n) strategy.</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="cp-note-3">
-            <h3>Q3. How do left and right recursive calls cooperate?</h3>
-            <p><strong>Answer:</strong> Each side returns its local minimum distance, and the algorithm keeps the smaller one as delta. Then it checks only cross-border candidates in the strip.</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="cp-note-4">
-            <h3>Q4. Why do we take delta = min(deltaL, deltaR)?</h3>
-            <p><strong>Answer:</strong> The global closest pair must be at least as good as the best pair from either half. So delta is the best known bound before checking cross-midpoint pairs.</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="cp-note-5">
-            <h3>Q5. Which points belong in the middle strip?</h3>
-            <p><strong>Answer:</strong> Only points whose x-distance from the midpoint is less than delta are included. Any cross pair farther than delta cannot improve the current best distance.</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="cp-note-6">
-            <h3>Q6. Why are only up to 7 neighbor checks needed?</h3>
-            <p><strong>Answer:</strong> Geometric packing in the strip bounds how many nearby points can exist within delta distance. This constant bound keeps combine work linear at each recursion level.</p>
-          </article>
-        </div>
+          <p style="color:var(--muted);font-style:italic;margin-top:0;">Use this as a classroom walkthrough before stepping the animation: understand where brute force is used, where divide-and-conquer gains speed, and why the strip check stays bounded.</p>
 
-        <div class="lecture-deep lecture-anchor" id="cp-note-7">
-          <h3>Q7. How is the final closest distance selected?</h3>
-          <p><strong>Answer:</strong> The algorithm compares the best left/right value delta with all valid strip candidates and returns the smallest distance found among them.</p>
-        </div>
-        <div class="lecture-deep lecture-anchor" id="cp-note-8" style="margin-top:8px;">
-          <h3>Q8. How does this compare with brute-force O(n^2)?</h3>
-          <p><strong>Answer:</strong> Brute force checks all pairs, while divide-and-conquer limits comparisons through recursion and strip geometry. That reduces complexity to O(n log n).</p>
+          <div style="background:linear-gradient(135deg,rgba(106,169,255,0.08),rgba(199,125,255,0.06));border:1px solid rgba(106,169,255,0.18);border-radius:14px;padding:16px 20px;margin-bottom:18px;">
+            <div style="font-weight:800;font-size:14px;color:#6aa9ff;margin-bottom:10px;">Learning Roadmap</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;font-size:12px;">
+              <a href="#cp-note-1" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(106,169,255,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#6aa9ff;">1.</b> Sorting by x-coord
+              </a>
+              <a href="#cp-note-2" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(255,209,102,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#ffd166;">2.</b> Splitting at midpoint
+              </a>
+              <a href="#cp-note-3" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(255,92,122,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#ff5c7a;">3.</b> Left/Right recursion
+              </a>
+              <a href="#cp-note-4" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(100,240,200,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#64f0c8;">4.</b> Taking the min delta
+              </a>
+              <a href="#cp-note-5" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(199,125,255,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#c77dff;">5.</b> The middle strip
+              </a>
+              <a href="#cp-note-6" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(106,169,255,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#6aa9ff;">6.</b> Only 7 neighbors?
+              </a>
+              <a href="#cp-note-7" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(100,240,200,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#64f0c8;">7.</b> Final distance selection
+              </a>
+              <a href="#cp-note-8" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(255,209,102,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#ffd166;">8.</b> vs Brute Force O(n²)
+              </a>
+            </div>
+          </div>
+
+          <h3 id="cp-note-1" style="display:flex;align-items:center;gap:8px;"><span style="background:#6aa9ff;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">1</span> Why do we sort points by x-coordinate first?</h3>
+          <p>
+            If you threw a bunch of dots on a piece of paper, you wouldn't know where the "middle" is. By sorting all the points from left to right (by their x-coordinates), we can perfectly slice the group in half straight down the middle. This is the crucial first step for dividing and conquering!
+          </p>
+          <div class="example-box">
+            <div class="eb-title">Initial Setup</div>
+            Sorting the points takes a little bit of time upfront, but it's totally worth it. Once they are sorted, finding the exact middle point to draw our split line takes zero effort—we just grab the point in the middle of our sorted list!
+          </div>
+
+          <h3 id="cp-note-2" style="display:flex;align-items:center;gap:8px;"><span style="background:#ffd166;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">2</span> What does splitting at the midpoint achieve?</h3>
+          <p>
+            Splitting the points lets us take one gigantic, overwhelming problem and turn it into two smaller, easier problems. If we keep splitting the groups in half, eventually we get groups so small (like 2 or 3 points) that we can just eyeball the closest pair.
+          </p>
+          <div class="example-box">
+            <div class="eb-title">Halving the Problem</div>
+            If we have 100 points, comparing every point to every other point is a headache. But if we draw a line down the middle, we can tell our algorithm: "Find the closest pair on the left side, and find the closest pair on the right side."
+          </div>
+
+          <h3 id="cp-note-3" style="display:flex;align-items:center;gap:8px;"><span style="background:#ff5c7a;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">3</span> How do left and right recursive calls cooperate?</h3>
+          <p>
+            The left side does its job and hands us back its closest pair. The right side does its job and hands us back its closest pair. We look at both answers, keep the smallest one, and call that distance our temporary winner, which we name <span class="math-inline">delta</span> ($\delta$).
+          </p>
+
+          <h3 id="cp-note-4" style="display:flex;align-items:center;gap:8px;"><span style="background:#64f0c8;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">4</span> Why do we take delta = min(deltaL, deltaR)?</h3>
+          <p>
+            Because we are looking for the absolute closest pair on the whole board! Before we worry about points crossing over the middle line, we set our baseline expectations using the best pairs found strictly on the left and right.
+          </p>
+          <div class="example-box">
+            <div class="eb-title">The Upper Bound</div>
+            If the left half finds a closest pair with a distance of 5.2, and the right half finds one with a distance of 4.1, then our temporary winner is $\delta = 4.1$. If any pair crossing the boundary wants to win, they have to be closer than 4.1!
+          </div>
+
+          <h3 id="cp-note-5" style="display:flex;align-items:center;gap:8px;"><span style="background:#c77dff;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">5</span> Which points belong in the middle strip?</h3>
+          <p>
+            We only care about points that are really close to the middle splitting line. If a point is super far to the left, it has no chance of pairing up with a point on the right to beat our current winner ($\delta$). So, we only look at points inside a narrow strip down the middle.
+          </p>
+          <div class="key-concept">
+            <div class="kc-title">Pruning the Search Space</div>
+            If our best distance so far is $\delta = 5$, and a point is $10$ units away from the middle line, we completely ignore it. It is physically impossible for that point to reach across the middle line and find a partner closer than 5!
+          </div>
+
+          <h3 id="cp-note-6" style="display:flex;align-items:center;gap:8px;"><span style="background:#6aa9ff;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">6</span> Why are only up to 7 neighbor checks needed?</h3>
+          <div class="warning-box">
+            <div class="wb-title">The Magic Geometry Rule</div>
+            Inside that middle strip, we sort the points from bottom to top (by y-coordinate). When checking a point, you might think we need to check every other point above it. But geometry saves us! Because we already know points on the same side are at least $\delta$ apart, they can't crowd together. Mathematically, at most 7 points can possibly fit in the "danger zone" above our current point. So we only ever check 7 neighbors!
+          </div>
+
+          <h3 id="cp-note-7" style="display:flex;align-items:center;gap:8px;"><span style="background:#64f0c8;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">7</span> How is the final closest distance selected?</h3>
+          <p>
+            After checking those few neighbors in the middle strip, we just compare our findings. Did we find a pair crossing the middle line that beat our temporary winner $\delta$? If yes, they are the new overall champions. If not, the original $\delta$ stays the winner.
+          </p>
+          <div class="example-box">
+            <div class="eb-title">Returning the Winner</div>
+            If our temporary winner was $\delta = 4.1$, but in the middle strip we find a point from the left and a point from the right that are only $3.8$ apart, we update our answer to $3.8$ and declare them the global closest pair!
+          </div>
+
+          <h3 id="cp-note-8" style="display:flex;align-items:center;gap:8px;"><span style="background:#ffd166;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">8</span> How does this compare with brute-force O(n²)?</h3>
+          <p>
+            Brute force means checking every single point against every other point. It's like asking every person in a stadium to shake hands with everyone else—it takes forever. Divide-and-conquer is like having smaller groups find their closest pairs first, which is incredibly fast!
+          </p>
+          <div class="example-box">
+            <div class="eb-title">Massive Efficiency Gain</div>
+            If you have 100,000 points, the brute force way requires about 5 billion comparisons. You'd be waiting for a while! The divide-and-conquer way only needs about 1.7 million operations. It turns a massive, slow calculation into something your computer can solve instantly.
+          </div>
+
+          <div style="background:linear-gradient(135deg,rgba(100,240,200,0.08),rgba(106,169,255,0.06));border:1px solid rgba(100,240,200,0.18);border-radius:14px;padding:16px 20px;margin:16px 0 0;">
+            <div style="font-weight:800;font-size:14px;color:#64f0c8;margin-bottom:8px;">You've completed the lecture notes!</div>
+            <p style="margin:0;font-size:12.5px;">Scroll down to the interactive tool to run the algorithm step-by-step and watch the divide, conquer, and strip combine phases.</p>
+          </div>
+
         </div>
       </div>
-    </details>
+    </div>
 
     <div class="layout">
       <aside class="panel">
@@ -469,6 +443,7 @@
         <label for="pointsInput">Points (format: x:y,x:y,... where each in [0,100])</label>
         <input id="pointsInput" value="10:20,20:65,35:30,42:35,60:22,78:80" />
         <div id="pointsError" class="error"></div>
+        <button type="button" class="btn" style="margin-top: 8px; width: 100%; background: rgba(100,240,200,0.15); border-color: #64f0c8; color: #64f0c8;" onclick="buildSteps()">Confirm Custom Inputs</button>
 
         <h2 class="title" style="margin-top: 10px;">Preset Examples</h2>
         <div class="preset-grid">
@@ -897,7 +872,10 @@
       const parsed = parsePoints(dom.pointsInput.value);
       if (!parsed.ok) {
         setValidation(false, parsed.error);
-        applyPreset('simple');
+        state.steps = [];
+        state.stepIndex = -1;
+        state.status = 'Invalid input';
+        renderCurrentStep();
         return;
       }
       setValidation(true, '');
@@ -1134,6 +1112,13 @@
       if (event.persisted) {
         window.location.reload();
       }
+    });
+
+    document.getElementById('introToggleBtn').addEventListener('click', () => {
+      const b = document.getElementById('introBody');
+      const t = document.getElementById('introToggleText');
+      b.classList.toggle('collapsed');
+      t.textContent = b.classList.contains('collapsed') ? 'Expand' : 'Collapse';
     });
 
     renderCode();

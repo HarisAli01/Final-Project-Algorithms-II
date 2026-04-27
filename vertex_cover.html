@@ -296,135 +296,53 @@
     details { margin-top: 10px; }
     summary { cursor: pointer; color: #fff; font-weight: 600; }
 
-    .complexity { margin-top: 10px; line-height: 1.5; }
+    .complexity { margin-top: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #0f141b; line-height: 1.5; }
 
-    .lecture-notes-wide {
-      margin-bottom: 12px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      background: linear-gradient(170deg, rgba(27, 39, 67, 0.82), rgba(15, 20, 27, 0.96));
+    /* Intro section */
+    .intro-section{margin:0 auto 14px;padding:0;}
+    .intro-card{
+      background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03));
+      border:1px solid rgba(255,255,255,0.10);border-radius:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);overflow:hidden;
     }
-
-    .lecture-notes-wide summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      cursor: pointer;
-      border-bottom: 1px solid var(--line);
+    .intro-header{
+      padding:14px 18px;display:flex;align-items:center;justify-content:space-between;
+      cursor:pointer;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.08);
     }
-
-    .lecture-notes-wide summary::-webkit-details-marker { display: none; }
-
-    .lecture-summary-title {
-      color: #ffffff;
-      font-size: 1.05rem;
-      font-weight: 700;
+    .intro-header h2{margin:0;font-size:16px;}
+    .intro-toggle{
+      background:rgba(106,169,255,0.14);border:1px solid rgba(106,169,255,0.25);
+      color:#6aa9ff;border-radius:8px;padding:4px 12px;font-size:11px;font-weight:600;cursor:pointer;
+      transition:background .15s;width:auto;
     }
-
-    .lecture-summary-pill {
-      border: 1px solid #3e5f9b;
-      border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 0.74rem;
-      color: #9bc0ff;
-      background: rgba(22, 35, 59, 0.9);
-      white-space: nowrap;
+    .intro-toggle:hover{background:rgba(106,169,255,0.22);}
+    .intro-body{padding:18px 20px;line-height:1.7;font-size:13px;overflow:hidden;max-height:5000px;transition:max-height .4s ease,padding .4s ease;}
+    .intro-body.collapsed{max-height:0!important;padding-top:0;padding-bottom:0;}
+    .intro-body h3{font-size:15px;color:#6aa9ff;margin:18px 0 6px;font-weight:700;}
+    .intro-body h3:first-child{margin-top:0;}
+    .intro-body p{margin:0 0 12px;color:var(--text);}
+    .math-inline{
+      display:inline-block;padding:1px 7px;background:rgba(106,169,255,0.08);
+      border-radius:5px;font-family:'Courier New',Courier,monospace;font-size:13px;color:#6aa9ff;
     }
-
-    .lecture-expand { display: inline-block; }
-    .lecture-collapse { display: none; }
-    .lecture-notes-wide[open] .lecture-expand { display: none; }
-    .lecture-notes-wide[open] .lecture-collapse { display: inline-block; }
-
-    .lecture-body { padding: 14px; }
-
-    .lecture-intro {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.55;
-      font-size: 0.92rem;
+    .key-concept{
+      border-radius:14px;border:1px solid rgba(100,240,200,0.15);
+      background:rgba(100,240,200,0.04);padding:14px 16px;margin:12px 0;
+      font-size:12.5px;line-height:1.65;
     }
-
-    .lecture-roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(160px, 1fr));
-      gap: 8px;
-      margin: 12px 0;
+    .key-concept .kc-title{font-weight:700;color:#64f0c8;margin-bottom:4px;font-size:13px;}
+    .warning-box{
+      border-radius:14px;border:1px solid rgba(255,92,122,0.15);
+      background:rgba(255,92,122,0.04);padding:14px 16px;margin:12px 0;
+      font-size:12.5px;line-height:1.65;
     }
-
-    .road-chip {
-      display: block;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px;
-      font-size: 0.82rem;
-      color: #dce5ef;
-      background: rgba(17, 24, 33, 0.82);
-      text-decoration: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
+    .warning-box .wb-title{font-weight:700;color:#ff5c7a;margin-bottom:4px;font-size:13px;}
+    .example-box{
+      border-radius:14px;border:1px solid rgba(106,169,255,0.15);
+      background:rgba(106,169,255,0.04);padding:14px 16px;margin:12px 0;
+      font-size:12.5px;line-height:1.65;
     }
-
-    .road-chip:hover {
-      border-color: var(--cyan);
-      background: rgba(33, 52, 82, 0.88);
-    }
-
-    .lecture-anchor {
-      scroll-margin-top: 100px;
-    }
-
-    .lecture-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(260px, 1fr));
-      gap: 10px;
-    }
-
-    .lecture-card {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px;
-      background: #111821;
-    }
-
-    .lecture-card h3 {
-      margin: 0 0 6px;
-      color: #ffffff;
-      font-size: 0.95rem;
-    }
-
-    .lecture-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
-
-    .lecture-deep {
-      margin-top: 10px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #111821;
-      padding: 10px;
-    }
-
-    .lecture-deep h3 {
-      margin: 0 0 6px;
-      color: #ffffff;
-      font-size: 0.95rem;
-    }
-
-    .lecture-deep p {
-      margin: 0 0 8px;
-      color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
-
-    .lecture-deep p:last-child { margin-bottom: 0; }
+    .example-box .eb-title{font-weight:700;color:#6aa9ff;margin-bottom:4px;font-size:13px;}
 
     @media (max-width: 980px) {
       .top-nav {
@@ -470,63 +388,116 @@
       <p class="objective">By the end of this visualization, you will understand how repeatedly selecting an arbitrary edge and adding both endpoints yields a valid cover with size at most 2 x OPT.</p>
     </section>
 
-    <details class="lecture-notes-wide" open>
-      <summary>
-        <span class="lecture-summary-title">Lecture Notes - Start Here</span>
-        <span class="lecture-summary-pill lecture-expand">Expand</span>
-        <span class="lecture-summary-pill lecture-collapse">Collapse</span>
-      </summary>
-      <div class="lecture-body">
-        <p class="lecture-intro">This section gives the full approximation narrative: how the greedy edge-picking routine works, why the output is always a cover, and where the 2-approximation proof comes from.</p>
-
-        <div class="lecture-roadmap-grid">
-          <a class="road-chip" href="#vc-note-1">1. How do we choose an uncovered edge (u, v)?</a>
-          <a class="road-chip" href="#vc-note-2">2. Why do we add both u and v to cover C?</a>
-          <a class="road-chip" href="#vc-note-3">3. Which incident edges disappear after that choice?</a>
-          <a class="road-chip" href="#vc-note-4">4. When do we stop the repeat process?</a>
-          <a class="road-chip" href="#vc-note-5">5. How does the selected-edge set form a matching?</a>
-          <a class="road-chip" href="#vc-note-6">6. Why is OPT at least the matching size?</a>
-          <a class="road-chip" href="#vc-note-7">7. Where does the 2-approximation ratio come from?</a>
-          <a class="road-chip" href="#vc-note-8">8. How can we verify every edge is covered?</a>
+    <div class="intro-section">
+      <div class="intro-card">
+        <div class="intro-header" id="introToggleBtn">
+          <h2>Lecture Notes — Start Here</h2>
+          <button class="intro-toggle" id="introToggleText">Expand</button>
         </div>
+        <div class="intro-body collapsed" id="introBody">
 
-        <div class="lecture-grid">
-          <article class="lecture-card lecture-anchor" id="vc-note-1">
-            <h3>Q1. How do we choose an uncovered edge (u, v)?</h3>
-            <p><strong>Answer:</strong> At each step, pick any remaining uncovered edge from the graph. The algorithm does not require a special choice rule to preserve correctness or the 2-approximation guarantee.</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="vc-note-2">
-            <h3>Q2. Why do we add both u and v to cover C?</h3>
-            <p><strong>Answer:</strong> Adding both endpoints immediately covers the chosen edge and all adjacent edges touching u or v. This step is the core move that makes the approximation proof simple.</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="vc-note-3">
-            <h3>Q3. Which incident edges disappear after that choice?</h3>
-            <p><strong>Answer:</strong> Every edge touching either selected endpoint is removed from the remaining edge set. Those edges are already covered once u and v are in C.</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="vc-note-4">
-            <h3>Q4. When do we stop the repeat process?</h3>
-            <p><strong>Answer:</strong> Stop when no edges remain. At that moment, every original edge has at least one endpoint in C, so C is a valid vertex cover.</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="vc-note-5">
-            <h3>Q5. How does the selected-edge set form a matching?</h3>
-            <p><strong>Answer:</strong> Because incident edges are removed after each pick, later chosen edges cannot share endpoints with earlier chosen edges. Therefore, selected edges are pairwise disjoint, forming a matching.</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="vc-note-6">
-            <h3>Q6. Why is OPT at least the matching size?</h3>
-            <p><strong>Answer:</strong> Any vertex cover must include at least one endpoint of each edge in a matching. Since matching edges are disjoint, that requires at least one distinct cover choice per matched edge.</p>
-          </article>
-        </div>
+          <p style="color:var(--muted);font-style:italic;margin-top:0;">This section gives the full approximation narrative: how the greedy edge-picking routine works, why the output is always a cover, and where the 2-approximation proof comes from.</p>
 
-        <div class="lecture-deep lecture-anchor" id="vc-note-7">
-          <h3>Q7. Where does the 2-approximation ratio come from?</h3>
-          <p><strong>Answer:</strong> If M is the selected matching, the algorithm returns 2|M| vertices, while any optimal cover must be at least |M|. So |C| <= 2 * OPT.</p>
-        </div>
-        <div class="lecture-deep lecture-anchor" id="vc-note-8" style="margin-top:8px;">
-          <h3>Q8. How can we verify every edge is covered?</h3>
-          <p><strong>Answer:</strong> Check each original edge and confirm at least one endpoint is in C. In this algorithm, termination with an empty edge set guarantees that property.</p>
+          <div style="background:linear-gradient(135deg,rgba(106,169,255,0.08),rgba(199,125,255,0.06));border:1px solid rgba(106,169,255,0.18);border-radius:14px;padding:16px 20px;margin-bottom:18px;">
+            <div style="font-weight:800;font-size:14px;color:#6aa9ff;margin-bottom:10px;">Learning Roadmap</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;font-size:12px;">
+              <a href="#vc-note-1" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(106,169,255,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#6aa9ff;">1.</b> Choosing an edge
+              </a>
+              <a href="#vc-note-2" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(255,209,102,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#ffd166;">2.</b> Adding both endpoints
+              </a>
+              <a href="#vc-note-3" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(255,92,122,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#ff5c7a;">3.</b> Removing incident edges
+              </a>
+              <a href="#vc-note-4" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(100,240,200,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#64f0c8;">4.</b> Stopping condition
+              </a>
+              <a href="#vc-note-5" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(199,125,255,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#c77dff;">5.</b> Forming a matching
+              </a>
+              <a href="#vc-note-6" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(106,169,255,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#6aa9ff;">6.</b> OPT bounds
+              </a>
+              <a href="#vc-note-7" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(100,240,200,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#64f0c8;">7.</b> The 2-approx ratio
+              </a>
+              <a href="#vc-note-8" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(255,209,102,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#ffd166;">8.</b> Verification
+              </a>
+            </div>
+          </div>
+
+          <h3 id="vc-note-1" style="display:flex;align-items:center;gap:8px;"><span style="background:#6aa9ff;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">1</span> How do we choose an uncovered edge (u, v)?</h3>
+          <p>
+            It's literally as simple as closing your eyes and pointing! At each step, just pick any random edge that hasn't been covered yet. The amazing thing about this algorithm is that you don't need a complicated strategy to pick the "best" edge.
+          </p>
+          <div class="example-box">
+            <div class="eb-title">Arbitrary Choice</div>
+            If you have a triangle of edges connected by points A, B, and C, you can pick the edge between A and B, or B and C, or C and A. It genuinely doesn't matter which one you pick first—any choice is guaranteed to lead to a solid 2-approximate answer. The beauty of this algorithm is its absolute simplicity.
+          </div>
+
+          <h3 id="vc-note-2" style="display:flex;align-items:center;gap:8px;"><span style="background:#ffd166;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">2</span> Why do we add both u and v to cover C?</h3>
+          <div class="key-concept">
+            <div class="kc-title">Double Trouble</div>
+            Instead of trying to be clever and guessing which end of the edge is "better" to pick, we just grab both endpoints! By adding both points $u$ and $v$ to our cover, we immediately cover the edge we picked, plus any other edges touching $u$ or $v$. This "grab both" strategy is the secret to why the math proof works so perfectly later on.
+          </div>
+
+          <h3 id="vc-note-3" style="display:flex;align-items:center;gap:8px;"><span style="background:#ff5c7a;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">3</span> Which incident edges disappear after that choice?</h3>
+          <p>
+            Any edge that touches either of the two points we just picked gets thrown out of the game. Since we just added those points to our official "cover" list, those touching edges are officially covered!
+          </p>
+          <div class="example-box">
+            <div class="eb-title">Cleaning up the Graph</div>
+            If you pick the edge connecting points $u$ and $v$, then any edge attached to $u$ or attached to $v$ gets crossed off your list immediately. They are already taken care of, so we don't need to look at them ever again.
+          </div>
+
+          <h3 id="vc-note-4" style="display:flex;align-items:center;gap:8px;"><span style="background:#64f0c8;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">4</span> When do we stop the repeat process?</h3>
+          <p>
+            We just keep going until there are zero edges left in the graph. The moment all the edges are crossed off, we are done! Because we crossed edges off only when they were covered by our chosen points, having no edges left means everything is covered.
+          </p>
+
+          <h3 id="vc-note-5" style="display:flex;align-items:center;gap:8px;"><span style="background:#c77dff;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">5</span> How does the selected-edge set form a matching?</h3>
+          <p>
+            Because we aggressively delete every edge that touches our chosen points, it's impossible to ever pick two edges that share a point. A set of edges that don't share any points is mathematically called a "matching".
+          </p>
+          <div class="example-box">
+            <div class="eb-title">What is a Matching?</div>
+            Imagine matching people up for a dance. Nobody can dance with two partners at the same time! Our algorithm creates a perfect set of isolated couples (edges) that don't share any partners (vertices).
+          </div>
+
+          <h3 id="vc-note-6" style="display:flex;align-items:center;gap:8px;"><span style="background:#6aa9ff;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">6</span> Why is OPT at least the matching size?</h3>
+          <div class="example-box">
+            <div class="eb-title">The Absolute Minimum</div>
+            Think about our isolated couples (the matching). To cover those edges, even the absolute perfect, optimal algorithm ($OPT$) MUST pick at least one person from every single couple. If we found 5 isolated couples, the perfect answer MUST be at least 5 points. So, $OPT \ge 5$.
+          </div>
+
+          <h3 id="vc-note-7" style="display:flex;align-items:center;gap:8px;"><span style="background:#64f0c8;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">7</span> Where does the 2-approximation ratio come from?</h3>
+          <p>
+            This is the punchline of the whole algorithm! The perfect algorithm ($OPT$) picks at least 1 point per isolated couple. Our algorithm is greedy and picks exactly 2 points per couple.
+          </p>
+          <div class="key-concept">
+            <div class="kc-title">The 2x Guarantee</div>
+            If the perfect algorithm picks 1 point for an edge, and we pick 2 points for that edge, the absolute worst we can ever do is exactly double the perfect answer. This means our total cover size is guaranteed to be $\le 2 \times OPT$. We get a solid B+ grade every single time with almost zero effort!
+          </div>
+
+          <h3 id="vc-note-8" style="display:flex;align-items:center;gap:8px;"><span style="background:#ffd166;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">8</span> How can we verify every edge is covered?</h3>
+          <p>
+            If you want to double-check the work, just run through every original edge in the graph. Check if the point on the left is in our chosen list, or if the point on the right is in our list. Since we only stopped when all edges were crossed off, we know for a fact every single one is covered.
+          </p>
+          <div class="warning-box">
+            <div class="wb-title">Remember: It's Just an Approximation!</div>
+            This algorithm is fast, but it's not perfect. Imagine a star graph: one center point connected to 100 outer points. The perfect optimal cover is just 1 point (the center). Our algorithm might pick an edge between the center and an outer point, adding both to the cover. Our answer is 2. The perfect answer is 1. We met our "double the optimal" guarantee, but we certainly didn't find the perfect optimal!
+          </div>
+
+          <div style="background:linear-gradient(135deg,rgba(100,240,200,0.08),rgba(106,169,255,0.06));border:1px solid rgba(100,240,200,0.18);border-radius:14px;padding:16px 20px;margin:16px 0 0;">
+            <div style="font-weight:800;font-size:14px;color:#64f0c8;margin-bottom:8px;">You've completed the lecture notes!</div>
+            <p style="margin:0;font-size:12.5px;">Scroll down to the interactive tool to run the algorithm and watch the approximation matching be constructed.</p>
+          </div>
+
         </div>
       </div>
-    </details>
+    </div>
 
     <div class="grid">
       <aside class="panel">
@@ -560,6 +531,7 @@
           <button class="btn" id="addNodeBtn">➕ Add Node</button>
           <button class="btn" id="addEdgeBtn">🔗 Add Edge</button>
         </div>
+        <button type="button" class="btn" style="margin-top: 8px; width: 100%; background: rgba(100,240,200,0.15); border-color: #64f0c8; color: #64f0c8;" onclick="buildSteps()">Confirm Custom Inputs</button>
 
         <h2 class="section-title" style="margin-top: 10px;">Preset Examples</h2>
         <div class="preset-grid">
@@ -784,7 +756,10 @@
       const parsed = parseEdges(dom.edgeInput.value);
       if (!parsed.ok) {
         updateInputValidation(false, parsed.error);
-        defaultPreset();
+        state.steps = [];
+        state.stepIndex = -1;
+        state.status = 'Invalid input';
+        renderCurrentStep();
         return;
       }
       updateInputValidation(true, '');
@@ -1042,6 +1017,13 @@
       if (event.persisted) {
         window.location.reload();
       }
+    });
+
+    document.getElementById('introToggleBtn').addEventListener('click', () => {
+      const b = document.getElementById('introBody');
+      const t = document.getElementById('introToggleText');
+      b.classList.toggle('collapsed');
+      t.textContent = b.classList.contains('collapsed') ? 'Expand' : 'Collapse';
     });
 
     renderCode();

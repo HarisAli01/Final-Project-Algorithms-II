@@ -207,133 +207,51 @@
 
     .complexity { margin-top: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #0f141b; line-height: 1.5; }
 
-    .lecture-notes-wide {
-      margin-bottom: 12px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      background: linear-gradient(170deg, rgba(27, 39, 67, 0.82), rgba(15, 20, 27, 0.96));
+    /* Intro section */
+    .intro-section{margin:0 auto 14px;padding:0;}
+    .intro-card{
+      background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03));
+      border:1px solid rgba(255,255,255,0.10);border-radius:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);overflow:hidden;
     }
-
-    .lecture-notes-wide summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      cursor: pointer;
-      border-bottom: 1px solid var(--line);
+    .intro-header{
+      padding:14px 18px;display:flex;align-items:center;justify-content:space-between;
+      cursor:pointer;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.08);
     }
-
-    .lecture-notes-wide summary::-webkit-details-marker { display: none; }
-
-    .lecture-summary-title {
-      color: #ffffff;
-      font-size: 1.05rem;
-      font-weight: 700;
+    .intro-header h2{margin:0;font-size:16px;}
+    .intro-toggle{
+      background:rgba(106,169,255,0.14);border:1px solid rgba(106,169,255,0.25);
+      color:#6aa9ff;border-radius:8px;padding:4px 12px;font-size:11px;font-weight:600;cursor:pointer;
+      transition:background .15s;width:auto;
     }
-
-    .lecture-summary-pill {
-      border: 1px solid #3e5f9b;
-      border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 0.74rem;
-      color: #9bc0ff;
-      background: rgba(22, 35, 59, 0.9);
-      white-space: nowrap;
+    .intro-toggle:hover{background:rgba(106,169,255,0.22);}
+    .intro-body{padding:18px 20px;line-height:1.7;font-size:13px;overflow:hidden;max-height:5000px;transition:max-height .4s ease,padding .4s ease;}
+    .intro-body.collapsed{max-height:0!important;padding-top:0;padding-bottom:0;}
+    .intro-body h3{font-size:15px;color:#6aa9ff;margin:18px 0 6px;font-weight:700;}
+    .intro-body h3:first-child{margin-top:0;}
+    .intro-body p{margin:0 0 12px;color:var(--text);}
+    .math-inline{
+      display:inline-block;padding:1px 7px;background:rgba(106,169,255,0.08);
+      border-radius:5px;font-family:'Courier New',Courier,monospace;font-size:13px;color:#6aa9ff;
     }
-
-    .lecture-expand { display: inline-block; }
-    .lecture-collapse { display: none; }
-    .lecture-notes-wide[open] .lecture-expand { display: none; }
-    .lecture-notes-wide[open] .lecture-collapse { display: inline-block; }
-
-    .lecture-body { padding: 14px; }
-
-    .lecture-intro {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.55;
-      font-size: 0.92rem;
+    .key-concept{
+      border-radius:14px;border:1px solid rgba(100,240,200,0.15);
+      background:rgba(100,240,200,0.04);padding:14px 16px;margin:12px 0;
+      font-size:12.5px;line-height:1.65;
     }
-
-    .lecture-roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(160px, 1fr));
-      gap: 8px;
-      margin: 12px 0;
+    .key-concept .kc-title{font-weight:700;color:#64f0c8;margin-bottom:4px;font-size:13px;}
+    .warning-box{
+      border-radius:14px;border:1px solid rgba(255,92,122,0.15);
+      background:rgba(255,92,122,0.04);padding:14px 16px;margin:12px 0;
+      font-size:12.5px;line-height:1.65;
     }
-
-    .road-chip {
-      display: block;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px;
-      font-size: 0.82rem;
-      color: #dce5ef;
-      background: rgba(17, 24, 33, 0.82);
-      text-decoration: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
+    .warning-box .wb-title{font-weight:700;color:#ff5c7a;margin-bottom:4px;font-size:13px;}
+    .example-box{
+      border-radius:14px;border:1px solid rgba(106,169,255,0.15);
+      background:rgba(106,169,255,0.04);padding:14px 16px;margin:12px 0;
+      font-size:12.5px;line-height:1.65;
     }
-
-    .road-chip:hover {
-      border-color: var(--cyan);
-      background: rgba(33, 52, 82, 0.88);
-    }
-
-    .lecture-anchor {
-      scroll-margin-top: 100px;
-    }
-
-    .lecture-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(260px, 1fr));
-      gap: 10px;
-    }
-
-    .lecture-card {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px;
-      background: #111821;
-    }
-
-    .lecture-card h3 {
-      margin: 0 0 6px;
-      color: #ffffff;
-      font-size: 0.95rem;
-    }
-
-    .lecture-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
-
-    .lecture-deep {
-      margin-top: 10px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #111821;
-      padding: 10px;
-    }
-
-    .lecture-deep h3 {
-      margin: 0 0 6px;
-      color: #ffffff;
-      font-size: 0.95rem;
-    }
-
-    .lecture-deep p {
-      margin: 0 0 8px;
-      color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
-
-    .lecture-deep p:last-child { margin-bottom: 0; }
+    .example-box .eb-title{font-weight:700;color:#6aa9ff;margin-bottom:4px;font-size:13px;}
 
     @media (max-width: 980px) {
       .top-nav {
@@ -379,63 +297,120 @@
       <p class="objective">By the end of this visualization, you will understand how FFT uses divide-and-conquer and butterfly operations to multiply polynomials in O(n log n).</p>
     </section>
 
-    <details class="lecture-notes-wide" open>
-      <summary>
-        <span class="lecture-summary-title">Lecture Notes - Start Here</span>
-        <span class="lecture-summary-pill lecture-expand">Expand</span>
-        <span class="lecture-summary-pill lecture-collapse">Collapse</span>
-      </summary>
-      <div class="lecture-body">
-        <p class="lecture-intro">This note block mirrors a full lecture flow: start from the polynomial multiplication problem, then track how FFT transforms coefficients into values, performs cheap pointwise products, and reconstructs the final polynomial with inverse FFT.</p>
-
-        <div class="lecture-roadmap-grid">
-          <a class="road-chip" href="#fft-note-1">1. What polynomial multiplication problem are we solving?</a>
-          <a class="road-chip" href="#fft-note-2">2. Why must we pad to a power-of-two length?</a>
-          <a class="road-chip" href="#fft-note-3">3. How does even/odd splitting reduce work?</a>
-          <a class="road-chip" href="#fft-note-4">4. What exactly happens in a butterfly combine step?</a>
-          <a class="road-chip" href="#fft-note-5">5. Why is pointwise multiplication now cheap?</a>
-          <a class="road-chip" href="#fft-note-6">6. How does inverse FFT recover coefficients?</a>
-          <a class="road-chip" href="#fft-note-7">7. Why do we round small numerical errors?</a>
-          <a class="road-chip" href="#fft-note-8">8. When does FFT outperform naive O(n^2)?</a>
+    <div class="intro-section">
+      <div class="intro-card">
+        <div class="intro-header" id="introToggleBtn">
+          <h2>Lecture Notes — Start Here</h2>
+          <button class="intro-toggle" id="introToggleText">Expand</button>
         </div>
+        <div class="intro-body collapsed" id="introBody">
 
-        <div class="lecture-grid">
-          <article class="lecture-card lecture-anchor" id="fft-note-1">
-            <h3>Q1. What polynomial multiplication problem are we solving?</h3>
-            <p><strong>Answer:</strong> Direct coefficient multiplication repeats many arithmetic operations. FFT rewrites the task as evaluate -> multiply -> interpolate, reducing overall complexity from quadratic to near-linearithmic.</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="fft-note-2">
-            <h3>Q2. Why must we pad to a power-of-two length?</h3>
-            <p><strong>Answer:</strong> Padding to a power of two fits the recursive halving structure of FFT exactly. It avoids uneven splits and keeps butterfly stages consistent and efficient.</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="fft-note-3">
-            <h3>Q3. How does even/odd splitting reduce work?</h3>
-            <p><strong>Answer:</strong> Splitting into even and odd coefficient subproblems lets FFT solve two half-size transforms recursively, then combine them. This reuse leads to O(n log n) instead of O(n^2).</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="fft-note-4">
-            <h3>Q4. What exactly happens in a butterfly combine step?</h3>
-            <p><strong>Answer:</strong> For each index k, FFT combines even and odd results into two outputs: one sum and one difference using twiddle factors. This merges two smaller transforms into a larger one in linear time per level.</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="fft-note-5">
-            <h3>Q5. Why is pointwise multiplication now cheap?</h3>
-            <p><strong>Answer:</strong> Once both polynomials are in value form at the same sample points, multiplication becomes simple element-wise multiplication. That step is O(n), far cheaper than coefficient convolution.</p>
-          </article>
-          <article class="lecture-card lecture-anchor" id="fft-note-6">
-            <h3>Q6. How does inverse FFT recover coefficients?</h3>
-            <p><strong>Answer:</strong> Inverse FFT uses the same structural recursion with opposite root direction, then scales outputs by 1/n. This converts point values back into coefficient form correctly.</p>
-          </article>
-        </div>
+          <p style="color:var(--muted);font-style:italic;margin-top:0;">This note block mirrors a full lecture flow: start from the polynomial multiplication problem, then track how FFT transforms coefficients into values, performs cheap pointwise products, and reconstructs the final polynomial with inverse FFT.</p>
 
-        <div class="lecture-deep lecture-anchor" id="fft-note-7">
-          <h3>Q7. Why do we round small numerical errors?</h3>
-          <p><strong>Answer:</strong> Floating-point arithmetic introduces tiny noise after inverse FFT. Rounding restores intended integer coefficients when the true mathematical result should be exact.</p>
-        </div>
-        <div class="lecture-deep lecture-anchor" id="fft-note-8" style="margin-top:8px;">
-          <h3>Q8. When does FFT outperform naive O(n^2)?</h3>
-          <p><strong>Answer:</strong> FFT gives clear gains as input size grows, especially for medium and large polynomials. For tiny inputs, naive multiplication can be competitive due to lower overhead.</p>
+          <div style="background:linear-gradient(135deg,rgba(106,169,255,0.08),rgba(199,125,255,0.06));border:1px solid rgba(106,169,255,0.18);border-radius:14px;padding:16px 20px;margin-bottom:18px;">
+            <div style="font-weight:800;font-size:14px;color:#6aa9ff;margin-bottom:10px;">Learning Roadmap</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;font-size:12px;">
+              <a href="#fft-note-1" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(106,169,255,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#6aa9ff;">1.</b> What problem are we solving?
+              </a>
+              <a href="#fft-note-2" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(255,209,102,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#ffd166;">2.</b> Why pad to a power-of-two?
+              </a>
+              <a href="#fft-note-3" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(255,92,122,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#ff5c7a;">3.</b> Even/odd splitting
+              </a>
+              <a href="#fft-note-4" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(100,240,200,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#64f0c8;">4.</b> The Butterfly step
+              </a>
+              <a href="#fft-note-5" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(199,125,255,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#c77dff;">5.</b> Cheap pointwise mult
+              </a>
+              <a href="#fft-note-6" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(106,169,255,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#6aa9ff;">6.</b> Inverse FFT
+              </a>
+              <a href="#fft-note-7" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(100,240,200,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#64f0c8;">7.</b> Rounding errors
+              </a>
+              <a href="#fft-note-8" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(255,209,102,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                <b style="color:#ffd166;">8.</b> Naive vs FFT
+              </a>
+            </div>
+          </div>
+
+          <h3 id="fft-note-1" style="display:flex;align-items:center;gap:8px;"><span style="background:#6aa9ff;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">1</span> What polynomial multiplication problem are we solving?</h3>
+          <p>
+            Imagine you have two huge polynomials. If you multiply them the "normal" way—distributing every single term to every other term—it takes forever (technically, <span class="math-inline">O(n^2)</span> time). FFT gives us a clever shortcut: we convert the polynomials into a list of points, multiply those points directly, and convert them back. This magic trick drops the time needed to near-linear!
+          </p>
+          <div class="example-box">
+            <div class="eb-title">Example: The Shortcut</div>
+            If you want to multiply A(x) = 1 + 2x and B(x) = 3 + 4x, the normal way requires multiplying everything together: (1*3) + (1*4x) + (2x*3) + (2x*4x). With 100 terms, that's 10,000 multiplications! FFT lets us evaluate these polynomials at specific "magic" points, multiply those values in a straight line, and reverse the process.
+          </div>
+
+          <h3 id="fft-note-2" style="display:flex;align-items:center;gap:8px;"><span style="background:#ffd166;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">2</span> Why must we pad to a power-of-two length?</h3>
+          <div class="key-concept">
+            <div class="kc-title">The Perfect Bracket</div>
+            Think of FFT like a sports tournament bracket. To have a perfectly fair bracket with no awkward "byes", you need exactly 4, 8, 16, or 32 teams. FFT works by perfectly splitting the problem in half over and over again. If our polynomial has 3 coefficients, we simply add a "0" to make it 4. This keeps the halving process perfectly clean!
+          </div>
+
+          <h3 id="fft-note-3" style="display:flex;align-items:center;gap:8px;"><span style="background:#ff5c7a;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">3</span> How does even/odd splitting reduce work?</h3>
+          <p>
+            Instead of solving one massive problem, we split the polynomial into its "even" powers and "odd" powers. Because of the special points we evaluate at, half of the math overlaps! We only do the work once, then reuse the answers.
+          </p>
+          <div class="example-box">
+            <div class="eb-title">Divide and Conquer</div>
+            Consider a polynomial: a0 + a1(x) + a2(x²) + a3(x³). <br>
+            We group the even parts: a0 + a2(x²). <br>
+            We group the odd parts: x * (a1 + a3(x²)). <br>
+            By doing this, we can solve two half-sized problems and combine them. It's the secret sauce that makes FFT so incredibly fast.
+          </div>
+
+          <h3 id="fft-note-4" style="display:flex;align-items:center;gap:8px;"><span style="background:#64f0c8;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">4</span> What exactly happens in a butterfly combine step?</h3>
+          <div class="key-concept">
+            <div class="kc-title">The Butterfly Operation</div>
+            The "Butterfly" is just a fancy name for how we combine the even and odd halves back together. For each step, we take the even result and the odd result, and we make two new numbers: one by adding them, and one by subtracting them (using a multiplier called a "twiddle factor"). It looks like a butterfly wing when drawn out!
+          </div>
+
+          <h3 id="fft-note-5" style="display:flex;align-items:center;gap:8px;"><span style="background:#c77dff;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">5</span> Why is pointwise multiplication now cheap?</h3>
+          <p>
+            Once both polynomials are evaluated into lists of points, we don't have to do that crazy cross-multiplication anymore. We just multiply the first point of A with the first point of B, the second with the second, and so on.
+          </p>
+          <div class="example-box">
+            <div class="eb-title">Like Multiplying Lists</div>
+            If A is represented by the points [3, -1], and B is represented by [7, -1], the product is just [3*7, -1*-1] = [21, 1]. We just did the whole multiplication in exactly 2 simple steps instead of distributing!
+          </div>
+
+          <h3 id="fft-note-6" style="display:flex;align-items:center;gap:8px;"><span style="background:#6aa9ff;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">6</span> How does inverse FFT recover coefficients?</h3>
+          <p>
+            We have the points of our answer, but we want the actual polynomial coefficients back. The beautiful thing about FFT is that reversing the process is almost the exact same math! We run the same algorithm backwards and divide by the length.
+          </p>
+          <div class="example-box">
+            <div class="eb-title">Running it in Reverse</div>
+            The Inverse FFT (IFFT) is practically the same code as the forward FFT. We just swap the direction of our magic numbers (roots of unity) and divide the final answers by 'n'. It runs just as lightning-fast as the first half.
+          </div>
+
+          <h3 id="fft-note-7" style="display:flex;align-items:center;gap:8px;"><span style="background:#64f0c8;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">7</span> Why do we round small numerical errors?</h3>
+          <div class="warning-box">
+            <div class="wb-title">Floating-Point Noise</div>
+            Because FFT uses sines and cosines (trigonometry) to find its magic points, computers get tiny rounding errors (like getting 3.999999999 instead of 4). Since we know our starting polynomials had nice, clean integers, we just round the final answers to snap them back to the perfect whole numbers we expect!
+          </div>
+
+          <h3 id="fft-note-8" style="display:flex;align-items:center;gap:8px;"><span style="background:#ffd166;color:#0b1020;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;">8</span> When does FFT outperform naive O(n²)?</h3>
+          <p>
+            FFT is an absolute lifesaver for medium and large polynomials. For really tiny ones, the setup time of FFT makes it slightly slower than just doing it the old-fashioned way.
+          </p>
+          <div class="example-box">
+            <div class="eb-title">The Tipping Point</div>
+            If you're only multiplying 4 terms, the normal way takes 16 steps, which is practically instantaneous. But if you're multiplying 1,000 terms (like in audio processing or cryptography), the normal way takes 1,000,000 steps. FFT does it in about 10,000 steps—that's 100 times faster!
+          </div>
+
+          <div style="background:linear-gradient(135deg,rgba(100,240,200,0.08),rgba(106,169,255,0.06));border:1px solid rgba(100,240,200,0.18);border-radius:14px;padding:16px 20px;margin:16px 0 0;">
+            <div style="font-weight:800;font-size:14px;color:#64f0c8;margin-bottom:8px;">You've completed the lecture notes!</div>
+            <p style="margin:0;font-size:12.5px;">Scroll down to the interactive tool and experiment with different polynomial inputs to see the FFT algorithm in action.</p>
+          </div>
+
         </div>
       </div>
-    </details>
+    </div>
 
     <div class="layout">
       <aside class="panel">
@@ -456,6 +431,7 @@
         <label for="polyB">Polynomial B coefficients</label>
         <input id="polyB" value="4,5" />
         <div id="inputError" class="error"></div>
+        <button type="button" class="btn" style="margin-top: 8px; width: 100%; background: rgba(100,240,200,0.15); border-color: #64f0c8; color: #64f0c8;" onclick="buildSteps()">Confirm Custom Inputs</button>
 
         <h2 class="title" style="margin-top:10px;">Preset Examples</h2>
         <div class="preset-grid">
@@ -768,7 +744,10 @@
       const v = validateInput();
       if (!v.ok) {
         setValidation(false, v.error);
-        applyPreset('mid');
+        state.steps = [];
+        state.stepIndex = -1;
+        state.status = 'Invalid input';
+        renderCurrentStep();
         return;
       }
       setValidation(true, '');
@@ -1057,6 +1036,13 @@
       if (event.persisted) {
         window.location.reload();
       }
+    });
+
+    document.getElementById('introToggleBtn').addEventListener('click', () => {
+      const b = document.getElementById('introBody');
+      const t = document.getElementById('introToggleText');
+      b.classList.toggle('collapsed');
+      t.textContent = b.classList.contains('collapsed') ? 'Expand' : 'Collapse';
     });
 
     renderCode();
