@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Algorithm Teaching Tool</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --line: #30363d;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --cyan: #58a6ff;
+      --green: #3fb950;
+      --red: #f85149;
+      --yellow: #d29922;
+      --orange: #db6d28;
+      --purple: #bc8cff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 5%, rgba(88, 166, 255, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 95%, rgba(188, 140, 255, 0.15), transparent 44%),
+        var(--bg);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 18px 36px;
+    }
+
+    .hero {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      background: linear-gradient(165deg, rgba(22, 27, 34, 0.95), rgba(22, 27, 34, 0.75));
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      color: #ffffff;
+      font-size: 1.95rem;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .course {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .course-item {
+      background: rgba(13, 17, 23, 0.8);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(300px, 1fr));
+      gap: 16px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .card {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      padding: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan);
+      box-shadow: 0 8px 24px rgba(88, 166, 255, 0.18);
+    }
+
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #0d1117;
+      background: var(--cyan);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    .cards-title {
+      margin: 6px auto 12px;
+      max-width: 980px;
+      color: #ffffff;
+      font-size: 1.08rem;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+
+    footer {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .cards {
+        grid-template-columns: 1fr;
+        max-width: 620px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>Interactive Algorithm Teaching Tool</h1>
+      <p class="subtitle">
+        BSD 404 - Algorithms II. This project provides step-by-step visual explanations for four core topics:
+        FFT polynomial multiplication, RSA cryptosystem, closest pair of points, and a 2-approximation for vertex cover.
+      </p>
+      <div class="course">
+        <div class="course-item"><strong>Course:</strong> BSD 404 - Algorithms II</div>
+        <div class="course-item"><strong>Instructor:</strong> Dr. Arash Kermani Kolankeh</div>
+        <div class="course-item"><strong>Student:</strong> Haris Ali</div>
+        <div class="course-item"><strong>ID:</strong> 20220001847</div>
+        <div class="course-item"><strong>Format:</strong> Pure HTML/CSS/JavaScript + SVG</div>
+      </div>
+    </section>
+
+    <h2 class="cards-title">Project Parts</h2>
+
+    <section class="cards">
+      <a class="card" href="fft.html">
+        <span class="tag">Part 1 • CLO-2</span>
+        <h2>FFT Polynomial Multiplication</h2>
+        <p>Visualize divide-and-conquer FFT with butterfly operations, roots of unity, and evaluate-multiply-interpolate pipeline.</p>
+      </a>
+
+      <a class="card" href="rsa.html">
+        <span class="tag" style="background: var(--green);">Part 2 • CLO-3</span>
+        <h2>RSA Cryptosystem</h2>
+        <p>Follow key generation, Extended Euclidean modular inverse, and square-and-multiply encryption/decryption.</p>
+      </a>
+
+      <a class="card" href="closest_pair.html">
+        <span class="tag" style="background: var(--yellow);">Part 3 • CLO-4</span>
+        <h2>Closest Pair of Points</h2>
+        <p>Explore divide-and-conquer geometry with recursive splits, strip optimization, and O(n log n) intuition.</p>
+      </a>
+
+      <a class="card" href="vertex_cover.html">
+        <span class="tag" style="background: var(--purple);">Part 4 • CLO-5</span>
+        <h2>2-Approximation Vertex Cover</h2>
+        <p>Watch the greedy edge-picking strategy and understand the matching argument for the 2xOPT guarantee.</p>
+      </a>
+    </section>
+
+    <footer>
+      Open any card to start learning with interactive controls, pseudocode highlighting, and step history.
+    </footer>
+  </div>
+</body>
+</html>

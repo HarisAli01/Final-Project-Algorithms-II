@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FFT Polynomial Multiplication (CLO-2)</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --line: #30363d;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --cyan: #58a6ff;
+      --green: #3fb950;
+      --red: #f85149;
+      --yellow: #d29922;
+      --orange: #db6d28;
+      --purple: #bc8cff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 14% 4%, rgba(88, 166, 255, 0.16), transparent 44%),
+        radial-gradient(circle at 87% 93%, rgba(188, 140, 255, 0.15), transparent 42%),
+        var(--bg);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #0f1b2f;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      background: linear-gradient(135deg, #58a6ff, #bc8cff);
+      color: #0d1117;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .nav-title {
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-subtitle {
+      color: var(--muted);
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--text);
+      background: #18212b;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-link:hover { border-color: var(--cyan); }
+    .nav-link.active {
+      border-color: var(--cyan);
+      background: #22324a;
+      color: #ffffff;
+    }
+
+    .container { max-width: 1450px; margin: 0 auto; padding: 14px; }
+    .top, .panel, .box, details { border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    .top { padding: 14px; margin-bottom: 12px; }
+    h1 { margin: 0 0 8px; color: #fff; font-size: 1.45rem; }
+    .objective { margin: 0; color: var(--muted); line-height: 1.45; }
+
+    .layout { display: grid; grid-template-columns: 420px 1fr; gap: 12px; }
+    .panel { padding: 12px; }
+
+    .howto {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      background: rgba(88, 166, 255, 0.08);
+    }
+
+    .title { margin: 0 0 8px; color: #fff; font-size: 1rem; }
+    label { display: block; color: var(--muted); font-size: 0.88rem; margin: 8px 0 4px; }
+
+    input, button {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #0f141b;
+      color: var(--text);
+      padding: 8px 10px;
+    }
+
+    .invalid { border-color: var(--red); }
+    .error { color: var(--red); min-height: 1.2em; font-size: 0.82rem; }
+
+    .btn { cursor: pointer; font-weight: 600; background: #18212b; }
+    .btn:hover { border-color: var(--cyan); }
+
+    .preset-grid { display: grid; gap: 6px; margin-top: 8px; }
+    .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+
+    .status {
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.9rem;
+      display: grid;
+      gap: 4px;
+    }
+
+    .legend { margin-top: 8px; display: grid; gap: 4px; font-size: 0.86rem; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+
+    .main-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 10px; }
+    .box { padding: 10px; background: #0f141b; }
+
+    svg {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0d1117;
+    }
+
+    #butterflySvg { height: 260px; }
+    #circleSvg { height: 240px; }
+
+    .code-line {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 8px;
+      border-radius: 6px;
+      padding: 4px 6px;
+      margin-bottom: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.87rem;
+      color: #b8c0c7;
+    }
+
+    .code-line.active {
+      border-left: 3px solid var(--yellow);
+      background: rgba(210, 153, 34, 0.25);
+      color: #fff;
+    }
+
+    .muted { color: var(--muted); }
+
+    .stats {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: #111821; font-size: 0.9rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: rgba(88, 166, 255, 0.12); }
+
+    details { margin-top: 10px; padding: 10px; }
+    summary { cursor: pointer; color: #fff; font-weight: 600; }
+
+    .complexity { margin-top: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #0f141b; line-height: 1.5; }
+
+    .lecture-notes-wide {
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(170deg, rgba(27, 39, 67, 0.82), rgba(15, 20, 27, 0.96));
+    }
+
+    .lecture-notes-wide summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lecture-notes-wide summary::-webkit-details-marker { display: none; }
+
+    .lecture-summary-title {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .lecture-summary-pill {
+      border: 1px solid #3e5f9b;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.74rem;
+      color: #9bc0ff;
+      background: rgba(22, 35, 59, 0.9);
+      white-space: nowrap;
+    }
+
+    .lecture-expand { display: inline-block; }
+    .lecture-collapse { display: none; }
+    .lecture-notes-wide[open] .lecture-expand { display: none; }
+    .lecture-notes-wide[open] .lecture-collapse { display: inline-block; }
+
+    .lecture-body { padding: 14px; }
+
+    .lecture-intro {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    .lecture-roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(160px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .road-chip {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.82rem;
+      color: #dce5ef;
+      background: rgba(17, 24, 33, 0.82);
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .road-chip:hover {
+      border-color: var(--cyan);
+      background: rgba(33, 52, 82, 0.88);
+    }
+
+    .lecture-anchor {
+      scroll-margin-top: 100px;
+    }
+
+    .lecture-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .lecture-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #111821;
+    }
+
+    .lecture-card h3 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .lecture-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .lecture-deep {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #111821;
+      padding: 10px;
+    }
+
+    .lecture-deep h3 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .lecture-deep p {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .lecture-deep p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 980px) {
+      .top-nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .lecture-roadmap-grid { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+      .lecture-grid { grid-template-columns: 1fr; }
+
+      .layout { grid-template-columns: 1fr; }
+      .main-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-brand">
+      <div class="nav-icon" aria-hidden="true">AV</div>
+      <div>
+        <div class="nav-title">Interactive Algorithms Learning Hub</div>
+        <div class="nav-subtitle">Instructor: Dr. Arash Kermani Kolankeh</div>
+      </div>
+    </div>
+    <nav class="nav-links" aria-label="Main">
+      <a class="nav-link active" href="fft.html">Part 1: FFT</a>
+      <a class="nav-link" href="rsa.html">Part 2: RSA</a>
+      <a class="nav-link" href="closest_pair.html">Part 3: Closest Pair</a>
+      <a class="nav-link" href="vertex_cover.html">Part 4: Vertex Cover</a>
+      <a class="nav-link" href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="top">
+      <h1>FFT Polynomial Multiplication (CLO-2)</h1>
+      <p class="objective">By the end of this visualization, you will understand how FFT uses divide-and-conquer and butterfly operations to multiply polynomials in O(n log n).</p>
+    </section>
+
+    <details class="lecture-notes-wide" open>
+      <summary>
+        <span class="lecture-summary-title">Lecture Notes - Start Here</span>
+        <span class="lecture-summary-pill lecture-expand">Expand</span>
+        <span class="lecture-summary-pill lecture-collapse">Collapse</span>
+      </summary>
+      <div class="lecture-body">
+        <p class="lecture-intro">This note block mirrors a full lecture flow: start from the polynomial multiplication problem, then track how FFT transforms coefficients into values, performs cheap pointwise products, and reconstructs the final polynomial with inverse FFT.</p>
+
+        <div class="lecture-roadmap-grid">
+          <a class="road-chip" href="#fft-note-1">1. What polynomial multiplication problem are we solving?</a>
+          <a class="road-chip" href="#fft-note-2">2. Why must we pad to a power-of-two length?</a>
+          <a class="road-chip" href="#fft-note-3">3. How does even/odd splitting reduce work?</a>
+          <a class="road-chip" href="#fft-note-4">4. What exactly happens in a butterfly combine step?</a>
+          <a class="road-chip" href="#fft-note-5">5. Why is pointwise multiplication now cheap?</a>
+          <a class="road-chip" href="#fft-note-6">6. How does inverse FFT recover coefficients?</a>
+          <a class="road-chip" href="#fft-note-7">7. Why do we round small numerical errors?</a>
+          <a class="road-chip" href="#fft-note-8">8. When does FFT outperform naive O(n^2)?</a>
+        </div>
+
+        <div class="lecture-grid">
+          <article class="lecture-card lecture-anchor" id="fft-note-1">
+            <h3>Q1. What polynomial multiplication problem are we solving?</h3>
+            <p><strong>Answer:</strong> Direct coefficient multiplication repeats many arithmetic operations. FFT rewrites the task as evaluate -> multiply -> interpolate, reducing overall complexity from quadratic to near-linearithmic.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="fft-note-2">
+            <h3>Q2. Why must we pad to a power-of-two length?</h3>
+            <p><strong>Answer:</strong> Padding to a power of two fits the recursive halving structure of FFT exactly. It avoids uneven splits and keeps butterfly stages consistent and efficient.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="fft-note-3">
+            <h3>Q3. How does even/odd splitting reduce work?</h3>
+            <p><strong>Answer:</strong> Splitting into even and odd coefficient subproblems lets FFT solve two half-size transforms recursively, then combine them. This reuse leads to O(n log n) instead of O(n^2).</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="fft-note-4">
+            <h3>Q4. What exactly happens in a butterfly combine step?</h3>
+            <p><strong>Answer:</strong> For each index k, FFT combines even and odd results into two outputs: one sum and one difference using twiddle factors. This merges two smaller transforms into a larger one in linear time per level.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="fft-note-5">
+            <h3>Q5. Why is pointwise multiplication now cheap?</h3>
+            <p><strong>Answer:</strong> Once both polynomials are in value form at the same sample points, multiplication becomes simple element-wise multiplication. That step is O(n), far cheaper than coefficient convolution.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="fft-note-6">
+            <h3>Q6. How does inverse FFT recover coefficients?</h3>
+            <p><strong>Answer:</strong> Inverse FFT uses the same structural recursion with opposite root direction, then scales outputs by 1/n. This converts point values back into coefficient form correctly.</p>
+          </article>
+        </div>
+
+        <div class="lecture-deep lecture-anchor" id="fft-note-7">
+          <h3>Q7. Why do we round small numerical errors?</h3>
+          <p><strong>Answer:</strong> Floating-point arithmetic introduces tiny noise after inverse FFT. Rounding restores intended integer coefficients when the true mathematical result should be exact.</p>
+        </div>
+        <div class="lecture-deep lecture-anchor" id="fft-note-8" style="margin-top:8px;">
+          <h3>Q8. When does FFT outperform naive O(n^2)?</h3>
+          <p><strong>Answer:</strong> FFT gives clear gains as input size grows, especially for medium and large polynomials. For tiny inputs, naive multiplication can be competitive due to lower overhead.</p>
+        </div>
+      </div>
+    </details>
+
+    <div class="layout">
+      <aside class="panel">
+        <div class="howto">
+          <strong>📋 How to Use:</strong><br>
+          1. Enter your own input OR click a preset example<br>
+          2. Click "Build Steps" to prepare the animation<br>
+          3. Use ▶ Play for auto-animation, or ⏭ Step for line-by-line<br>
+          4. Adjust speed with the slider (0.25x - 4x)<br>
+          5. Follow the highlighted pseudocode + explanation below<br>
+          6. Click any row in the History table to jump to that step
+        </div>
+
+        <h2 class="title">Custom Input</h2>
+        <label for="polyA">Polynomial A coefficients</label>
+        <input id="polyA" value="1,2,3" />
+
+        <label for="polyB">Polynomial B coefficients</label>
+        <input id="polyB" value="4,5" />
+        <div id="inputError" class="error"></div>
+
+        <h2 class="title" style="margin-top:10px;">Preset Examples</h2>
+        <div class="preset-grid">
+          <button class="btn" data-preset="small">(1+x) * (1+x)</button>
+          <button class="btn" data-preset="mid">(1+2x+3x²) * (4+5x)</button>
+          <button class="btn" data-preset="sym">(1+x+x²+x³)²</button>
+        </div>
+
+        <label for="speed">Speed: <span id="speedLabel">1.00x</span></label>
+        <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1" />
+
+        <div class="controls">
+          <button class="btn" id="buildBtn">🧱 Build Steps</button>
+          <button class="btn" id="stepBtn">⏭ Step</button>
+          <button class="btn" id="playBtn">▶ Play</button>
+          <button class="btn" id="pauseBtn">⏸ Pause</button>
+          <button class="btn" id="resetBtn">⟲ Reset</button>
+          <button class="btn" onclick="location.href='index.html'">🏠 Home</button>
+        </div>
+
+        <div class="status">
+          <div>Step: <strong id="stepCounter">0 / 0</strong></div>
+          <div>Status: <strong id="statusText">Idle</strong></div>
+        </div>
+
+        <div class="legend">
+          <div><span class="dot" style="background:#58a6ff"></span>Even branch</div>
+          <div><span class="dot" style="background:#bc8cff"></span>Odd branch</div>
+          <div><span class="dot" style="background:#3fb950"></span>Combined output</div>
+          <div><span class="dot" style="background:#d29922"></span>Active root of unity</div>
+        </div>
+
+        <details>
+          <summary>Overview</summary>
+          <p class="muted">Pad coefficient arrays to power-of-two size, run FFT on each polynomial (evaluate), multiply values pointwise, then run inverse FFT (interpolate). Radix-2 FFT recursively splits into even/odd coefficients and combines via butterfly equations.</p>
+        </details>
+
+        <div class="complexity">
+          <strong>FFT:</strong> O(n log n)<br>
+          <strong>Naive multiplication:</strong> O(n²)<br>
+          <strong>Space:</strong> O(n)
+        </div>
+
+      </aside>
+
+      <main class="panel">
+        <div class="main-grid">
+          <section class="box">
+            <h2 class="title">Butterfly Network</h2>
+            <svg id="butterflySvg" viewBox="0 0 720 260"></svg>
+
+            <div class="box" style="margin-top:10px;">
+              <h2 class="title">Unit Circle (Roots of Unity)</h2>
+              <svg id="circleSvg" viewBox="0 0 320 240"></svg>
+            </div>
+
+            <div class="box" style="margin-top:10px;">
+              <h2 class="title">Evaluate -> Multiply -> Interpolate</h2>
+              <p id="pipelineText" class="muted">Build steps to show pipeline values.</p>
+            </div>
+          </section>
+
+          <section class="box">
+            <h2 class="title">Pseudocode</h2>
+            <div id="code"></div>
+            <div class="box" style="margin-top:10px;">
+              <strong>Step Explanation</strong>
+              <p id="explainText" class="muted">Build steps to begin.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="stats">
+          <div class="kpi">FFT Calls<br><strong id="fftCalls">0</strong></div>
+          <div class="kpi">Butterflies<br><strong id="butterflyCount">0</strong></div>
+          <div class="kpi">Multiplications<br><strong id="multCount">0</strong></div>
+          <div class="kpi">Naive vs FFT<br><strong id="cmpText">-</strong></div>
+        </section>
+
+        <section class="box" style="margin-top:10px;">
+          <h2 class="title">History (click row to jump)</h2>
+          <div style="max-height: 220px; overflow:auto;">
+            <table>
+              <thead><tr><th>#</th><th>Action</th><th>Line</th><th>n</th></tr></thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const pseudocode = [
+      'FFT(a, n):',
+      'if n == 1: return a',
+      'omega_n = exp(2pi i / n)',
+      'omega = 1',
+      'a_even = [a0, a2, ...]',
+      'a_odd = [a1, a3, ...]',
+      'y_even = FFT(a_even, n/2)',
+      'y_odd  = FFT(a_odd, n/2)',
+      'for k = 0 to n/2-1:',
+      '  y[k] = y_even[k] + omega * y_odd[k]',
+      '  y[k+n/2] = y_even[k] - omega * y_odd[k]',
+      '  omega = omega * omega_n',
+      'return y'
+    ];
+
+    const state = {
+      steps: [],
+      stepIndex: -1,
+      timer: null,
+      speed: 1,
+      status: 'Idle',
+      n: 0
+    };
+
+    const dom = {
+      polyA: document.getElementById('polyA'),
+      polyB: document.getElementById('polyB'),
+      inputError: document.getElementById('inputError'),
+      speed: document.getElementById('speed'),
+      speedLabel: document.getElementById('speedLabel'),
+      buildBtn: document.getElementById('buildBtn'),
+      stepBtn: document.getElementById('stepBtn'),
+      playBtn: document.getElementById('playBtn'),
+      pauseBtn: document.getElementById('pauseBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      stepCounter: document.getElementById('stepCounter'),
+      statusText: document.getElementById('statusText'),
+      butterflySvg: document.getElementById('butterflySvg'),
+      circleSvg: document.getElementById('circleSvg'),
+      pipelineText: document.getElementById('pipelineText'),
+      code: document.getElementById('code'),
+      explainText: document.getElementById('explainText'),
+      fftCalls: document.getElementById('fftCalls'),
+      butterflyCount: document.getElementById('butterflyCount'),
+      multCount: document.getElementById('multCount'),
+      cmpText: document.getElementById('cmpText'),
+      historyBody: document.getElementById('historyBody')
+    };
+
+    function c(re, im = 0) { return { re, im }; }
+    function cAdd(a, b) { return c(a.re + b.re, a.im + b.im); }
+    function cSub(a, b) { return c(a.re - b.re, a.im - b.im); }
+    function cMul(a, b) { return c(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re); }
+    function cScale(a, s) { return c(a.re / s, a.im / s); }
+
+    function formatComplex(z) {
+      const r = Math.abs(z.re) < 1e-9 ? 0 : z.re;
+      const i = Math.abs(z.im) < 1e-9 ? 0 : z.im;
+      if (i === 0) return r.toFixed(2);
+      return `${r.toFixed(2)}${i >= 0 ? '+' : ''}${i.toFixed(2)}i`;
+    }
+
+    function parseCoeff(text) {
+      const tokens = text.split(',').map(s => s.trim()).filter(Boolean);
+      if (!tokens.length) return { ok: false, error: 'Coefficient arrays must be non-empty.' };
+      const vals = [];
+      for (const t of tokens) {
+        const v = Number(t);
+        if (!Number.isFinite(v)) return { ok: false, error: `Invalid number: ${t}` };
+        vals.push(v);
+      }
+      return { ok: true, values: vals };
+    }
+
+    function validateInput() {
+      const A = parseCoeff(dom.polyA.value);
+      const B = parseCoeff(dom.polyB.value);
+      if (!A.ok) return A;
+      if (!B.ok) return B;
+      return { ok: true, A: A.values, B: B.values };
+    }
+
+    function setValidation(ok, msg) {
+      dom.polyA.classList.toggle('invalid', !ok);
+      dom.polyB.classList.toggle('invalid', !ok);
+      dom.inputError.textContent = ok ? '' : msg;
+    }
+
+    function addStep(s) {
+      state.steps.push({
+        line: s.line,
+        action: s.action,
+        n: s.n,
+        depth: s.depth || 0,
+        rootIndex: s.rootIndex ?? 0,
+        data: s.data || {},
+        stats: s.stats || {}
+      });
+    }
+
+    function nextPow2(x) {
+      let n = 1;
+      while (n < x) n <<= 1;
+      return n;
+    }
+
+    function fftRec(arr, invert, depth, stats, label) {
+      const n = arr.length;
+      stats.calls += 1;
+      addStep({
+        line: 1,
+        action: `${label}: Enter FFT with n=${n}`,
+        n,
+        depth,
+        stats: { ...stats }
+      });
+
+      if (n === 1) {
+        addStep({
+          line: 2,
+          action: `${label}: Base case reached`,
+          n,
+          depth,
+          data: { values: arr.map(formatComplex) },
+          stats: { ...stats }
+        });
+        return [arr[0]];
+      }
+
+      const angle = (2 * Math.PI / n) * (invert ? -1 : 1);
+      const omegaN = c(Math.cos(angle), Math.sin(angle));
+      let omega = c(1, 0);
+
+      addStep({ line: 3, action: `${label}: Compute omega_n for n=${n}`, n, depth, stats: { ...stats } });
+      addStep({ line: 4, action: `${label}: Initialize omega=1`, n, depth, stats: { ...stats } });
+
+      const even = [], odd = [];
+      for (let i = 0; i < n; i++) {
+        (i % 2 === 0 ? even : odd).push(arr[i]);
+      }
+
+      addStep({ line: 5, action: `${label}: Split even coefficients`, n, depth, data: { even: even.map(formatComplex) }, stats: { ...stats } });
+      addStep({ line: 6, action: `${label}: Split odd coefficients`, n, depth, data: { odd: odd.map(formatComplex) }, stats: { ...stats } });
+
+      addStep({ line: 7, action: `${label}: Recurse on even`, n, depth, stats: { ...stats } });
+      const yEven = fftRec(even, invert, depth + 1, stats, `${label}.even`);
+      addStep({ line: 8, action: `${label}: Recurse on odd`, n, depth, stats: { ...stats } });
+      const yOdd = fftRec(odd, invert, depth + 1, stats, `${label}.odd`);
+
+      const y = new Array(n).fill(c(0, 0));
+      for (let k = 0; k < n / 2; k++) {
+        stats.butterflies += 1;
+        const t = cMul(omega, yOdd[k]);
+        stats.mults += 1;
+        y[k] = cAdd(yEven[k], t);
+        y[k + n / 2] = cSub(yEven[k], t);
+
+        addStep({
+          line: 10,
+          action: `${label}: Butterfly combine k=${k}`,
+          n,
+          depth,
+          rootIndex: k,
+          data: {
+            left: formatComplex(y[k]),
+            right: formatComplex(y[k + n / 2]),
+            omega: formatComplex(omega)
+          },
+          stats: { ...stats }
+        });
+
+        omega = cMul(omega, omegaN);
+        stats.mults += 1;
+        addStep({
+          line: 12,
+          action: `${label}: omega <- omega * omega_n`,
+          n,
+          depth,
+          rootIndex: k + 1,
+          stats: { ...stats }
+        });
+      }
+
+      addStep({
+        line: 13,
+        action: `${label}: Return FFT output` ,
+        n,
+        depth,
+        data: { values: y.map(formatComplex) },
+        stats: { ...stats }
+      });
+
+      return y;
+    }
+
+    function fft(arr, invert, stats, label) {
+      const res = fftRec(arr.map(x => c(x, 0)), invert, 0, stats, label);
+      if (invert) return res.map(z => cScale(z, arr.length));
+      return res;
+    }
+
+    function naiveMultiply(A, B) {
+      const out = Array(A.length + B.length - 1).fill(0);
+      let ops = 0;
+      for (let i = 0; i < A.length; i++) {
+        for (let j = 0; j < B.length; j++) {
+          out[i + j] += A[i] * B[j];
+          ops += 1;
+        }
+      }
+      return { out, ops };
+    }
+
+    function buildSteps() {
+      stop();
+      const v = validateInput();
+      if (!v.ok) {
+        setValidation(false, v.error);
+        applyPreset('mid');
+        return;
+      }
+      setValidation(true, '');
+
+      state.steps = [];
+      state.stepIndex = 0;
+
+      const targetLen = v.A.length + v.B.length - 1;
+      const n = nextPow2(targetLen);
+      state.n = n;
+
+      const A = [...v.A, ...Array(n - v.A.length).fill(0)];
+      const B = [...v.B, ...Array(n - v.B.length).fill(0)];
+      const stats = { calls: 0, butterflies: 0, mults: 0 };
+
+      addStep({ line: 1, action: `Pad to power-of-two length n=${n}`, n, data: { A, B }, stats: { ...stats } });
+
+      const FA = fft(A, false, stats, 'FFT(A)');
+      const FB = fft(B, false, stats, 'FFT(B)');
+
+      addStep({
+        line: 13,
+        action: 'Evaluate: FFT(A) and FFT(B) completed',
+        n,
+        data: { FA: FA.map(formatComplex), FB: FB.map(formatComplex) },
+        stats: { ...stats }
+      });
+
+      const FC = [];
+      for (let i = 0; i < n; i++) {
+        FC.push(cMul(FA[i], FB[i]));
+        stats.mults += 1;
+      }
+
+      addStep({
+        line: 10,
+        action: 'Pointwise multiply in frequency domain',
+        n,
+        data: { FC: FC.map(formatComplex) },
+        stats: { ...stats }
+      });
+
+      const temp = FC.map(z => z.re);
+      const coeffComplex = fft(temp, true, stats, 'IFFT');
+      const coeff = coeffComplex.slice(0, targetLen).map(z => Math.round(z.re));
+
+      addStep({
+        line: 13,
+        action: `Interpolate with inverse FFT -> result coefficients [${coeff.join(', ')}]`,
+        n,
+        data: {
+          A: v.A,
+          B: v.B,
+          result: coeff,
+          FA: FA.map(formatComplex),
+          FB: FB.map(formatComplex),
+          FC: FC.map(formatComplex)
+        },
+        stats: { ...stats }
+      });
+
+      const naive = naiveMultiply(v.A, v.B);
+      addStep({
+        line: 13,
+        action: `Compare with naive output [${naive.out.join(', ')}]`,
+        n,
+        data: { naiveOps: naive.ops, fftOps: stats.mults },
+        stats: { ...stats }
+      });
+
+      state.status = 'Ready';
+      renderCurrentStep();
+      renderHistory();
+
+      dom.fftCalls.textContent = String(stats.calls);
+      dom.butterflyCount.textContent = String(stats.butterflies);
+      dom.multCount.textContent = String(stats.mults);
+      dom.cmpText.textContent = `n²=${naive.ops}, nlogn~${Math.round(n * Math.log2(n))}`;
+    }
+
+    function renderCode(active = -1) {
+      dom.code.innerHTML = '';
+      pseudocode.forEach((line, i) => {
+        const row = document.createElement('div');
+        row.className = `code-line ${active === i + 1 ? 'active' : ''}`;
+        row.title = `Line ${i + 1}`;
+        row.innerHTML = `<span>${i + 1}.</span><span>${line}</span>`;
+        dom.code.appendChild(row);
+      });
+    }
+
+    function drawButterfly(step) {
+      const n = state.n || 8;
+      const levels = Math.max(1, Math.log2(n));
+      const cols = levels + 1;
+      const xStep = 640 / levels;
+      const yStep = 220 / Math.max(1, n - 1);
+      let svg = '';
+
+      for (let lv = 0; lv < levels; lv++) {
+        const block = 1 << (lv + 1);
+        for (let start = 0; start < n; start += block) {
+          for (let i = 0; i < block / 2; i++) {
+            const a = start + i;
+            const b = start + i + block / 2;
+            const x1 = 40 + lv * xStep;
+            const x2 = 40 + (lv + 1) * xStep;
+            const y1 = 20 + a * yStep;
+            const y2 = 20 + b * yStep;
+            svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y1}" stroke="#58a6ff" stroke-width="1.6"/>`;
+            svg += `<line x1="${x1}" y1="${y2}" x2="${x2}" y2="${y2}" stroke="#bc8cff" stroke-width="1.6"/>`;
+            svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#30363d" stroke-width="1"/>`;
+            svg += `<line x1="${x1}" y1="${y2}" x2="${x2}" y2="${y1}" stroke="#30363d" stroke-width="1"/>`;
+          }
+        }
+      }
+
+      const activeDepth = Math.min(levels, step ? step.depth : 0);
+      const activeX = 40 + activeDepth * xStep;
+      svg += `<rect x="${activeX - 8}" y="10" width="16" height="230" fill="rgba(63,185,80,0.16)" stroke="#3fb950"/>`;
+
+      for (let col = 0; col < cols; col++) {
+        const x = 40 + col * xStep;
+        for (let r = 0; r < n; r++) {
+          const y = 20 + r * yStep;
+          svg += `<circle cx="${x}" cy="${y}" r="3.2" fill="#c9d1d9"/>`;
+        }
+      }
+
+      dom.butterflySvg.innerHTML = svg;
+    }
+
+    function drawUnitCircle(step) {
+      const n = Math.max(2, state.n || 8);
+      const cx = 160, cy = 120, r = 78;
+      const active = step ? (step.rootIndex % n) : 0;
+      let svg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#30363d" stroke-width="2"/>`;
+
+      for (let k = 0; k < n; k++) {
+        const ang = -Math.PI / 2 + (2 * Math.PI * k) / n;
+        const x = cx + r * Math.cos(ang);
+        const y = cy + r * Math.sin(ang);
+        const color = k === active ? '#d29922' : '#58a6ff';
+        const rr = k === active ? 6 : 4;
+        svg += `<circle cx="${x}" cy="${y}" r="${rr}" fill="${color}"/>`;
+        if (k % Math.max(1, n / 8) === 0) {
+          svg += `<text x="${x + 7}" y="${y - 6}" font-size="10" fill="#8b949e">ω^${k}</text>`;
+        }
+      }
+
+      svg += `<line x1="${cx}" y1="${cy}" x2="${cx + r * Math.cos(-Math.PI / 2 + (2 * Math.PI * active) / n)}" y2="${cy + r * Math.sin(-Math.PI / 2 + (2 * Math.PI * active) / n)}" stroke="#d29922" stroke-width="2"/>`;
+      dom.circleSvg.innerHTML = svg;
+    }
+
+    function renderHistory() {
+      const recent = state.steps.slice(Math.max(0, state.steps.length - 30));
+      dom.historyBody.innerHTML = '';
+      recent.forEach((s, i) => {
+        const real = state.steps.length - recent.length + i;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${real + 1}</td><td>${s.action}</td><td>${s.line}</td><td>${s.n ?? '-'}</td>`;
+        tr.addEventListener('click', () => {
+          state.stepIndex = real;
+          state.status = 'Paused';
+          stop();
+          renderCurrentStep();
+        });
+        dom.historyBody.appendChild(tr);
+      });
+    }
+
+    function renderCurrentStep() {
+      const s = state.steps[state.stepIndex];
+      if (!s) {
+        dom.stepCounter.textContent = '0 / 0';
+        dom.statusText.textContent = state.status;
+        dom.explainText.textContent = 'Build steps to begin.';
+        dom.pipelineText.textContent = 'Build steps to show pipeline values.';
+        renderCode();
+        drawButterfly(null);
+        drawUnitCircle(null);
+        return;
+      }
+
+      dom.stepCounter.textContent = `${state.stepIndex + 1} / ${state.steps.length}`;
+      dom.statusText.textContent = state.status;
+      dom.explainText.textContent = s.action;
+      renderCode(s.line);
+      drawButterfly(s);
+      drawUnitCircle(s);
+
+      const d = s.data || {};
+      const pA = d.A ? `[${d.A.join(', ')}]` : '-';
+      const pB = d.B ? `[${d.B.join(', ')}]` : '-';
+      const pR = d.result ? `[${d.result.join(', ')}]` : '-';
+      dom.pipelineText.textContent = `A: ${pA} | B: ${pB} | Result: ${pR}`;
+    }
+
+    function stop() {
+      if (state.timer) {
+        clearInterval(state.timer);
+        state.timer = null;
+      }
+    }
+
+    function nextStep() {
+      if (!state.steps.length) return;
+      if (state.stepIndex < state.steps.length - 1) {
+        state.stepIndex += 1;
+        renderCurrentStep();
+      } else {
+        state.status = 'Done';
+        stop();
+        renderCurrentStep();
+      }
+    }
+
+    function play() {
+      if (!state.steps.length) return;
+      stop();
+      state.status = 'Playing';
+      renderCurrentStep();
+      state.timer = setInterval(() => {
+        if (state.stepIndex >= state.steps.length - 1) {
+          state.status = 'Done';
+          stop();
+          renderCurrentStep();
+          return;
+        }
+        nextStep();
+      }, Math.round(850 / state.speed));
+    }
+
+    function reset() {
+      stop();
+      state.stepIndex = state.steps.length ? 0 : -1;
+      state.status = state.steps.length ? 'Ready' : 'Idle';
+      renderCurrentStep();
+    }
+
+    function applyPreset(name) {
+      const map = {
+        small: { A: '1,1', B: '1,1' },
+        mid: { A: '1,2,3', B: '4,5' },
+        sym: { A: '1,1,1,1', B: '1,1,1,1' }
+      };
+      dom.polyA.value = map[name].A;
+      dom.polyB.value = map[name].B;
+      buildSteps();
+    }
+
+    dom.speed.addEventListener('input', () => {
+      state.speed = Number(dom.speed.value);
+      dom.speedLabel.textContent = `${state.speed.toFixed(2)}x`;
+      if (state.timer) play();
+    });
+
+    dom.buildBtn.addEventListener('click', buildSteps);
+    dom.stepBtn.addEventListener('click', () => {
+      if (!state.steps.length) buildSteps();
+      state.status = 'Paused';
+      nextStep();
+    });
+    dom.playBtn.addEventListener('click', play);
+    dom.pauseBtn.addEventListener('click', () => {
+      stop();
+      state.status = 'Paused';
+      renderCurrentStep();
+    });
+    dom.resetBtn.addEventListener('click', reset);
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const target = link.getAttribute('href');
+        reset();
+        window.location.href = target;
+      });
+    });
+
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) {
+        window.location.reload();
+      }
+    });
+
+    renderCode();
+    applyPreset('mid');
+  </script>
+</body>
+</html>

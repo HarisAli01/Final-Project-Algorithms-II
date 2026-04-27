@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSA Cryptosystem (CLO-3)</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --line: #30363d;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --cyan: #58a6ff;
+      --green: #3fb950;
+      --red: #f85149;
+      --yellow: #d29922;
+      --orange: #db6d28;
+      --purple: #bc8cff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 10% 6%, rgba(88, 166, 255, 0.14), transparent 40%),
+        radial-gradient(circle at 88% 92%, rgba(63, 185, 80, 0.12), transparent 42%),
+        var(--bg);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #0f1b2f;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      background: linear-gradient(135deg, #58a6ff, #bc8cff);
+      color: #0d1117;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .nav-title {
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-subtitle {
+      color: var(--muted);
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--text);
+      background: #18212b;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-link:hover { border-color: var(--cyan); }
+    .nav-link.active {
+      border-color: var(--cyan);
+      background: #22324a;
+      color: #ffffff;
+    }
+
+    .container { max-width: 1400px; margin: 0 auto; padding: 14px; }
+    .top, .panel, .box, details { border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    .top { padding: 14px; margin-bottom: 12px; }
+    h1 { margin: 0 0 8px; color: #fff; font-size: 1.45rem; }
+    .objective { margin: 0; color: var(--muted); line-height: 1.45; }
+
+    .layout { display: grid; grid-template-columns: 420px 1fr; gap: 12px; }
+    .panel { padding: 12px; }
+
+    .howto {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(88, 166, 255, 0.08);
+      padding: 10px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .title { margin: 0 0 8px; color: #fff; font-size: 1rem; }
+    label { display: block; font-size: 0.88rem; margin: 8px 0 4px; color: var(--muted); }
+
+    input, button {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #0f141b;
+      color: var(--text);
+      padding: 8px 10px;
+    }
+
+    .invalid { border-color: var(--red); }
+    .error { color: var(--red); min-height: 1.2em; font-size: 0.82rem; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+    .btn { cursor: pointer; font-weight: 600; background: #18212b; }
+    .btn:hover { border-color: var(--cyan); }
+
+    .preset-grid { display: grid; gap: 6px; margin-top: 8px; }
+    .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+
+    .status {
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.9rem;
+      display: grid;
+      gap: 4px;
+    }
+
+    .legend { margin-top: 8px; display: grid; gap: 4px; font-size: 0.86rem; }
+    .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+
+    .main-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 10px; }
+    .box { padding: 10px; background: #0f141b; }
+
+    svg {
+      width: 100%;
+      height: 260px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0d1117;
+    }
+
+    .code-line {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 8px;
+      border-radius: 6px;
+      padding: 4px 6px;
+      margin-bottom: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.87rem;
+      color: #b7c0c8;
+    }
+
+    .code-line.active {
+      border-left: 3px solid var(--yellow);
+      background: rgba(210, 153, 34, 0.25);
+      color: #fff;
+    }
+
+    .muted { color: var(--muted); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 6px; }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: rgba(88, 166, 255, 0.12); }
+
+    .stats {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: #111821; font-size: 0.9rem; }
+
+    details { margin-top: 10px; padding: 10px; }
+    summary { cursor: pointer; color: #fff; font-weight: 600; }
+
+    .complexity { margin-top: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #0f141b; line-height: 1.5; }
+
+    .lecture-notes-wide {
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(170deg, rgba(27, 39, 67, 0.82), rgba(15, 20, 27, 0.96));
+    }
+
+    .lecture-notes-wide summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lecture-notes-wide summary::-webkit-details-marker { display: none; }
+
+    .lecture-summary-title {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .lecture-summary-pill {
+      border: 1px solid #3e5f9b;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.74rem;
+      color: #9bc0ff;
+      background: rgba(22, 35, 59, 0.9);
+      white-space: nowrap;
+    }
+
+    .lecture-expand { display: inline-block; }
+    .lecture-collapse { display: none; }
+    .lecture-notes-wide[open] .lecture-expand { display: none; }
+    .lecture-notes-wide[open] .lecture-collapse { display: inline-block; }
+
+    .lecture-body { padding: 14px; }
+
+    .lecture-intro {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    .lecture-roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(160px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .road-chip {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.82rem;
+      color: #dce5ef;
+      background: rgba(17, 24, 33, 0.82);
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .road-chip:hover {
+      border-color: var(--cyan);
+      background: rgba(33, 52, 82, 0.88);
+    }
+
+    .lecture-anchor {
+      scroll-margin-top: 100px;
+    }
+
+    .lecture-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .lecture-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #111821;
+    }
+
+    .lecture-card h3 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .lecture-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .lecture-deep {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #111821;
+      padding: 10px;
+    }
+
+    .lecture-deep h3 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .lecture-deep p {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .lecture-deep p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 980px) {
+      .top-nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .lecture-roadmap-grid { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+      .lecture-grid { grid-template-columns: 1fr; }
+
+      .layout { grid-template-columns: 1fr; }
+      .main-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-brand">
+      <div class="nav-icon" aria-hidden="true">AV</div>
+      <div>
+        <div class="nav-title">Interactive Algorithms Learning Hub</div>
+        <div class="nav-subtitle">Instructor: Dr. Arash Kermani Kolankeh</div>
+      </div>
+    </div>
+    <nav class="nav-links" aria-label="Main">
+      <a class="nav-link" href="fft.html">Part 1: FFT</a>
+      <a class="nav-link active" href="rsa.html">Part 2: RSA</a>
+      <a class="nav-link" href="closest_pair.html">Part 3: Closest Pair</a>
+      <a class="nav-link" href="vertex_cover.html">Part 4: Vertex Cover</a>
+      <a class="nav-link" href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="top">
+      <h1>RSA Cryptosystem (CLO-3)</h1>
+      <p class="objective">By the end of this visualization, you will understand RSA key generation, modular inverse with Extended Euclidean Algorithm, and square-and-multiply modular exponentiation.</p>
+    </section>
+
+    <details class="lecture-notes-wide" open>
+      <summary>
+        <span class="lecture-summary-title">Lecture Notes - Start Here</span>
+        <span class="lecture-summary-pill lecture-expand">Expand</span>
+        <span class="lecture-summary-pill lecture-collapse">Collapse</span>
+      </summary>
+      <div class="lecture-body">
+        <p class="lecture-intro">This section follows a full cryptosystem lecture flow: generate keys from primes, compute the modular inverse correctly, then trace encryption and decryption with modular exponentiation at bit level.</p>
+
+        <div class="lecture-roadmap-grid">
+          <a class="road-chip" href="#rsa-note-1">1. Why do we start by choosing two primes p and q?</a>
+          <a class="road-chip" href="#rsa-note-2">2. How do n and phi(n) shape key generation?</a>
+          <a class="road-chip" href="#rsa-note-3">3. What makes an exponent e valid?</a>
+          <a class="road-chip" href="#rsa-note-4">4. How do we compute d = e^-1 mod phi(n)?</a>
+          <a class="road-chip" href="#rsa-note-5">5. How does encryption transform each message symbol?</a>
+          <a class="road-chip" href="#rsa-note-6">6. Why does decryption recover the original message?</a>
+          <a class="road-chip" href="#rsa-note-7">7. Where does RSA spend most of its time computationally?</a>
+          <a class="road-chip" href="#rsa-note-8">8. Which practical constraints matter in real deployments?</a>
+        </div>
+
+        <div class="lecture-grid">
+          <article class="lecture-card lecture-anchor" id="rsa-note-1">
+            <h3>Q1. Why do we start by choosing two primes p and q?</h3>
+            <p><strong>Answer:</strong> Two distinct primes create the number-theoretic structure needed for RSA. They define n and phi(n), which are essential for generating compatible public and private keys.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="rsa-note-2">
+            <h3>Q2. How do n and phi(n) shape key generation?</h3>
+            <p><strong>Answer:</strong> n = p*q defines the modulus for encryption/decryption, and phi(n) determines which exponents are valid. The private exponent d is computed relative to phi(n).</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="rsa-note-3">
+            <h3>Q3. What makes an exponent e valid?</h3>
+            <p><strong>Answer:</strong> e must satisfy 1 &lt; e &lt; phi(n) and gcd(e, phi(n)) = 1. That coprime condition guarantees a modular inverse exists for computing d.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="rsa-note-4">
+            <h3>Q4. How do we compute d = e^-1 mod phi(n)?</h3>
+            <p><strong>Answer:</strong> Use the Extended Euclidean Algorithm to find x and y such that e*x + phi(n)*y = 1. Then x mod phi(n) is the private exponent d.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="rsa-note-5">
+            <h3>Q5. How does encryption transform each message symbol?</h3>
+            <p><strong>Answer:</strong> Each plaintext value m is transformed into ciphertext c = m^e mod n. This maps symbols into modular space using the public key.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="rsa-note-6">
+            <h3>Q6. Why does decryption recover the original message?</h3>
+            <p><strong>Answer:</strong> Because d is chosen as the modular inverse of e, applying m = c^d mod n inverts the encryption step under RSA's number-theory conditions.</p>
+          </article>
+        </div>
+
+        <div class="lecture-deep lecture-anchor" id="rsa-note-7">
+          <h3>Q7. Where does RSA spend most of its time computationally?</h3>
+          <p><strong>Answer:</strong> The dominant cost is modular exponentiation (especially with large keys), not simple arithmetic setup. Efficient square-and-multiply is therefore central to performance.</p>
+        </div>
+        <div class="lecture-deep lecture-anchor" id="rsa-note-8" style="margin-top:8px;">
+          <h3>Q8. Which practical constraints matter in real deployments?</h3>
+          <p><strong>Answer:</strong> Real RSA requires large key sizes, secure random prime generation, and safe padding schemes. Textbook RSA with tiny numbers is for teaching, not production security.</p>
+        </div>
+      </div>
+    </details>
+
+    <div class="layout">
+      <aside class="panel">
+        <div class="howto">
+          <strong>📋 How to Use:</strong><br>
+          1. Enter your own input OR click a preset example<br>
+          2. Click "Build Steps" to prepare the animation<br>
+          3. Use ▶ Play for auto-animation, or ⏭ Step for line-by-line<br>
+          4. Adjust speed with the slider (0.25x - 4x)<br>
+          5. Follow the highlighted pseudocode + explanation below<br>
+          6. Click any row in the History table to jump to that step
+        </div>
+
+        <h2 class="title">Custom Input</h2>
+        <div class="row">
+          <div>
+            <label for="pInput">Prime p</label>
+            <input id="pInput" type="number" value="11" min="2" />
+          </div>
+          <div>
+            <label for="qInput">Prime q</label>
+            <input id="qInput" type="number" value="17" min="2" />
+          </div>
+        </div>
+
+        <label for="eInput">Public exponent e (leave blank for auto)</label>
+        <input id="eInput" type="number" placeholder="Auto choose" />
+
+        <label for="msgInput">Message symbols (comma-separated integers, each &lt; n)</label>
+        <input id="msgInput" value="8,5,12,12,15" />
+        <div id="inputError" class="error"></div>
+
+        <h2 class="title" style="margin-top: 10px;">Preset Examples</h2>
+        <div class="preset-grid">
+          <button class="btn" data-preset="small">p=5, q=11, msg=7</button>
+          <button class="btn" data-preset="hello">p=7, q=13, msg=8,5,12,12,15</button>
+          <button class="btn" data-preset="bigger">p=11, q=17, msg=3,1,20</button>
+        </div>
+
+        <label for="speed">Speed: <span id="speedLabel">1.00x</span></label>
+        <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1" />
+
+        <div class="controls">
+          <button class="btn" id="buildBtn">🧱 Build Steps</button>
+          <button class="btn" id="stepBtn">⏭ Step</button>
+          <button class="btn" id="playBtn">▶ Play</button>
+          <button class="btn" id="pauseBtn">⏸ Pause</button>
+          <button class="btn" id="resetBtn">⟲ Reset</button>
+          <button class="btn" onclick="location.href='index.html'">🏠 Home</button>
+        </div>
+
+        <div class="status">
+          <div>Step: <strong id="stepCounter">0 / 0</strong></div>
+          <div>Status: <strong id="statusText">Idle</strong></div>
+        </div>
+
+        <div class="legend">
+          <div><span class="dot" style="background:#58a6ff"></span>Key generation values</div>
+          <div><span class="dot" style="background:#bc8cff"></span>EEA/modular inverse process</div>
+          <div><span class="dot" style="background:#d29922"></span>Current exponent bit</div>
+          <div><span class="dot" style="background:#3fb950"></span>Final/valid result</div>
+        </div>
+
+        <details>
+          <summary>Overview</summary>
+          <p class="muted">RSA uses two primes to form n = p*q and phi(n) = (p-1)(q-1). Choose e with gcd(e, phi)=1, then compute d = e^-1 mod phi via Extended Euclidean Algorithm. Encrypt using c = m^e mod n and decrypt with m = c^d mod n.</p>
+        </details>
+
+        <div class="complexity">
+          <strong>Key Generation:</strong> O(log n)<br>
+          <strong>Extended Euclidean:</strong> O(log min(a,b))<br>
+          <strong>Modular Exponentiation:</strong> O(log exponent)
+        </div>
+
+      </aside>
+
+      <main class="panel">
+        <div class="main-grid">
+          <section class="box">
+            <h2 class="title">Key Generation Flow</h2>
+            <svg id="flowSvg" viewBox="0 0 700 260"></svg>
+
+            <div class="box" style="margin-top:10px;">
+              <h2 class="title">Extended Euclidean Table</h2>
+              <div style="max-height: 150px; overflow:auto;">
+                <table>
+                  <thead><tr><th>Step</th><th>a</th><th>b</th><th>q</th><th>r</th><th>x</th><th>y</th></tr></thead>
+                  <tbody id="eeaBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="box" style="margin-top:10px;">
+              <h2 class="title">Square-and-Multiply Trace</h2>
+              <div id="bitsText" class="muted">Build steps to see bit-level operations.</div>
+            </div>
+          </section>
+
+          <section class="box">
+            <h2 class="title">Pseudocode</h2>
+            <div id="code"></div>
+            <div class="box" style="margin-top:10px;">
+              <strong>Step Explanation</strong>
+              <p id="explainText" class="muted">Build steps to begin.</p>
+            </div>
+            <div class="box" style="margin-top:10px;">
+              <strong>Pipeline</strong>
+              <p class="muted" id="pipelineText">Message -> Ciphertext -> Decrypted message</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="stats">
+          <div class="kpi">n / phi(n)<br><strong id="nPhiText">-</strong></div>
+          <div class="kpi">e / d<br><strong id="edText">-</strong></div>
+          <div class="kpi">GCD Iterations<br><strong id="gcdIter">0</strong></div>
+          <div class="kpi">Modexp Steps<br><strong id="modexpSteps">0</strong></div>
+        </section>
+
+        <section class="box" style="margin-top:10px;">
+          <h2 class="title">History (click row to jump)</h2>
+          <div style="max-height: 220px; overflow:auto;">
+            <table>
+              <thead><tr><th>#</th><th>Action</th><th>Line</th><th>Status</th></tr></thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const pseudocode = [
+      'Extended-Euclidean(a, b):',
+      'if b == 0: return (a, 1, 0)',
+      '(g, x1, y1) = Extended-Euclidean(b, a mod b)',
+      'x = y1',
+      'y = x1 - floor(a/b) * y1',
+      'return (g, x, y)',
+      'Square-and-Multiply(base, exp, mod):',
+      'result = 1',
+      'base = base mod n',
+      'for each bit in binary(exp):',
+      '  result = result * result mod n',
+      '  if bit == 1: result = result * base mod n',
+      'return result'
+    ];
+
+    const state = {
+      steps: [],
+      stepIndex: -1,
+      timer: null,
+      speed: 1,
+      status: 'Idle'
+    };
+
+    const dom = {
+      pInput: document.getElementById('pInput'),
+      qInput: document.getElementById('qInput'),
+      eInput: document.getElementById('eInput'),
+      msgInput: document.getElementById('msgInput'),
+      inputError: document.getElementById('inputError'),
+      speed: document.getElementById('speed'),
+      speedLabel: document.getElementById('speedLabel'),
+      buildBtn: document.getElementById('buildBtn'),
+      stepBtn: document.getElementById('stepBtn'),
+      playBtn: document.getElementById('playBtn'),
+      pauseBtn: document.getElementById('pauseBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      stepCounter: document.getElementById('stepCounter'),
+      statusText: document.getElementById('statusText'),
+      flowSvg: document.getElementById('flowSvg'),
+      eeaBody: document.getElementById('eeaBody'),
+      bitsText: document.getElementById('bitsText'),
+      code: document.getElementById('code'),
+      explainText: document.getElementById('explainText'),
+      pipelineText: document.getElementById('pipelineText'),
+      nPhiText: document.getElementById('nPhiText'),
+      edText: document.getElementById('edText'),
+      gcdIter: document.getElementById('gcdIter'),
+      modexpSteps: document.getElementById('modexpSteps'),
+      historyBody: document.getElementById('historyBody')
+    };
+
+    function isPrime(n) {
+      if (!Number.isInteger(n) || n < 2) return false;
+      if (n % 2 === 0) return n === 2;
+      for (let i = 3; i * i <= n; i += 2) if (n % i === 0) return false;
+      return true;
+    }
+
+    function gcd(a, b) {
+      while (b !== 0) {
+        [a, b] = [b, a % b];
+      }
+      return Math.abs(a);
+    }
+
+    function chooseE(phi) {
+      for (let e = 3; e < phi; e += 2) {
+        if (gcd(e, phi) === 1) return e;
+      }
+      return null;
+    }
+
+    function parseMessage(text, n) {
+      const tokens = text.split(',').map(s => s.trim()).filter(Boolean);
+      if (tokens.length === 0) return { ok: false, error: 'Message must contain at least one symbol.' };
+      const vals = [];
+      for (const t of tokens) {
+        const v = Number(t);
+        if (!Number.isInteger(v) || v < 0) return { ok: false, error: `Invalid symbol: ${t}` };
+        if (v >= n) return { ok: false, error: `Message symbol ${v} must be < n (${n}).` };
+        vals.push(v);
+      }
+      return { ok: true, values: vals };
+    }
+
+    function modPowWithTrace(base, exp, mod) {
+      let result = 1;
+      let b = base % mod;
+      const bits = exp.toString(2);
+      const trace = [];
+      for (const bit of bits) {
+        result = (result * result) % mod;
+        trace.push({ bit, action: 'square', result });
+        if (bit === '1') {
+          result = (result * b) % mod;
+          trace.push({ bit, action: 'multiply', result });
+        }
+      }
+      return { value: result, bits, trace };
+    }
+
+    function extendedEuclidTrace(a, b) {
+      const rows = [];
+      let oldR = a, r = b;
+      let oldS = 1, s = 0;
+      let oldT = 0, t = 1;
+      let step = 0;
+      while (r !== 0) {
+        const q = Math.floor(oldR / r);
+        const tempR = oldR - q * r;
+        const tempS = oldS - q * s;
+        const tempT = oldT - q * t;
+        rows.push({ step, a: oldR, b: r, q, r: tempR, x: tempS, y: tempT });
+        [oldR, r] = [r, tempR];
+        [oldS, s] = [s, tempS];
+        [oldT, t] = [t, tempT];
+        step += 1;
+      }
+      return { gcd: oldR, x: oldS, y: oldT, rows };
+    }
+
+    function validateInputs() {
+      const p = Number(dom.pInput.value);
+      const q = Number(dom.qInput.value);
+      let e = dom.eInput.value.trim() ? Number(dom.eInput.value) : null;
+
+      if (!isPrime(p) || !isPrime(q)) {
+        return { ok: false, error: 'p and q must be prime numbers.' };
+      }
+      if (p === q) {
+        return { ok: false, error: 'p and q must be different primes.' };
+      }
+
+      const n = p * q;
+      const phi = (p - 1) * (q - 1);
+
+      if (e === null) e = chooseE(phi);
+      if (!Number.isInteger(e) || e <= 1 || e >= phi || gcd(e, phi) !== 1) {
+        return { ok: false, error: 'e must satisfy 1 < e < phi(n) and gcd(e, phi(n)) = 1.' };
+      }
+
+      const msgParsed = parseMessage(dom.msgInput.value, n);
+      if (!msgParsed.ok) return { ok: false, error: msgParsed.error };
+
+      return { ok: true, p, q, n, phi, e, msg: msgParsed.values };
+    }
+
+    function setValidation(ok, msg) {
+      [dom.pInput, dom.qInput, dom.eInput, dom.msgInput].forEach(el => el.classList.toggle('invalid', !ok));
+      dom.inputError.textContent = ok ? '' : msg;
+    }
+
+    function addStep(s) {
+      state.steps.push({
+        line: s.line,
+        action: s.action,
+        data: s.data || {},
+        eeaRows: s.eeaRows || [],
+        bits: s.bits || '',
+        trace: s.trace || [],
+        status: s.status || 'In progress'
+      });
+    }
+
+    function buildSteps() {
+      stop();
+      const v = validateInputs();
+      if (!v.ok) {
+        setValidation(false, v.error);
+        applyPreset('small');
+        return;
+      }
+      setValidation(true, '');
+
+      state.steps = [];
+      state.stepIndex = 0;
+
+      addStep({ line: 1, action: `Start Extended Euclidean(${v.e}, ${v.phi})`, data: v });
+      const eea = extendedEuclidTrace(v.e, v.phi);
+      eea.rows.forEach((row, idx) => {
+        addStep({
+          line: idx % 2 ? 3 : 4,
+          action: `EEA iteration ${idx + 1}: q=${row.q}, r=${row.r}`,
+          eeaRows: eea.rows.slice(0, idx + 1),
+          data: v
+        });
+      });
+
+      if (eea.gcd !== 1) {
+        addStep({ line: 6, action: 'No modular inverse exists (gcd != 1)', data: v, status: 'Invalid' });
+      }
+      const d = ((eea.x % v.phi) + v.phi) % v.phi;
+      addStep({ line: 6, action: `Compute d = e^-1 mod phi = ${d}`, eeaRows: eea.rows, data: { ...v, d }, status: 'Ready' });
+
+      const encrypted = [];
+      const decrypted = [];
+      let totalModexp = 0;
+
+      v.msg.forEach((m, idx) => {
+        const enc = modPowWithTrace(m, v.e, v.n);
+        totalModexp += enc.trace.length;
+        encrypted.push(enc.value);
+
+        addStep({
+          line: 7,
+          action: `Encrypt symbol ${m} (index ${idx})`,
+          data: { ...v, d, m, encrypted: [...encrypted], decrypted: [...decrypted] },
+          bits: enc.bits,
+          trace: enc.trace,
+          status: 'Encrypting'
+        });
+
+        const dec = modPowWithTrace(enc.value, d, v.n);
+        totalModexp += dec.trace.length;
+        decrypted.push(dec.value);
+
+        addStep({
+          line: 12,
+          action: `Decrypt ciphertext ${enc.value} -> ${dec.value}`,
+          data: { ...v, d, m, encrypted: [...encrypted], decrypted: [...decrypted] },
+          bits: dec.bits,
+          trace: dec.trace,
+          status: 'Decrypting'
+        });
+      });
+
+      addStep({
+        line: 13,
+        action: `Roundtrip complete: ${v.msg.join(',')} -> ${encrypted.join(',')} -> ${decrypted.join(',')}`,
+        data: { ...v, d, encrypted, decrypted },
+        eeaRows: eea.rows,
+        status: 'Done'
+      });
+
+      state.status = 'Ready';
+      renderCurrentStep();
+      renderHistory();
+
+      dom.gcdIter.textContent = String(eea.rows.length);
+      dom.modexpSteps.textContent = String(totalModexp);
+    }
+
+    function renderCode(active = -1) {
+      dom.code.innerHTML = '';
+      pseudocode.forEach((line, i) => {
+        const row = document.createElement('div');
+        row.className = `code-line ${active === i + 1 ? 'active' : ''}`;
+        row.title = `Line ${i + 1}`;
+        row.innerHTML = `<span>${i + 1}.</span><span>${line}</span>`;
+        dom.code.appendChild(row);
+      });
+    }
+
+    function drawFlow(step) {
+      const d = step.data || {};
+      const items = [
+        { key: 'p', value: d.p ?? '-', color: '#58a6ff', x: 40 },
+        { key: 'q', value: d.q ?? '-', color: '#58a6ff', x: 150 },
+        { key: 'n=pq', value: d.n ?? '-', color: '#bc8cff', x: 260 },
+        { key: 'phi', value: d.phi ?? '-', color: '#bc8cff', x: 370 },
+        { key: 'e', value: d.e ?? '-', color: '#d29922', x: 480 },
+        { key: 'd', value: d.d ?? '-', color: '#3fb950', x: 590 }
+      ];
+
+      let svg = '';
+      items.forEach((it, i) => {
+        svg += `<rect x="${it.x}" y="70" width="90" height="56" rx="8" fill="#111821" stroke="${it.color}" stroke-width="2" />`;
+        svg += `<text x="${it.x + 45}" y="92" fill="#c9d1d9" text-anchor="middle" font-size="12">${it.key}</text>`;
+        svg += `<text x="${it.x + 45}" y="114" fill="#ffffff" text-anchor="middle" font-size="13" font-weight="700">${it.value}</text>`;
+        if (i < items.length - 1) {
+          svg += `<line x1="${it.x + 90}" y1="98" x2="${items[i + 1].x}" y2="98" stroke="#30363d" stroke-width="2" marker-end="url(#arrow)"/>`;
+        }
+      });
+
+      svg = `
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <polygon points="0 0, 6 3, 0 6" fill="#8b949e"></polygon>
+          </marker>
+        </defs>
+      ` + svg;
+
+      dom.flowSvg.innerHTML = svg;
+    }
+
+    function renderEEA(rows) {
+      dom.eeaBody.innerHTML = '';
+      rows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${r.step}</td><td>${r.a}</td><td>${r.b}</td><td>${r.q}</td><td>${r.r}</td><td>${r.x}</td><td>${r.y}</td>`;
+        dom.eeaBody.appendChild(tr);
+      });
+    }
+
+    function renderBits(step) {
+      if (!step.bits) {
+        dom.bitsText.textContent = 'Build steps to see bit-level operations.';
+        return;
+      }
+      const out = step.trace.map((t, i) => `#${i + 1}: bit=${t.bit}, ${t.action}, result=${t.result}`).join(' | ');
+      dom.bitsText.textContent = `bits=${step.bits} -> ${out}`;
+    }
+
+    function renderHistory() {
+      const recent = state.steps.slice(Math.max(0, state.steps.length - 30));
+      dom.historyBody.innerHTML = '';
+      recent.forEach((s, i) => {
+        const real = state.steps.length - recent.length + i;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${real + 1}</td><td>${s.action}</td><td>${s.line}</td><td>${s.status}</td>`;
+        tr.addEventListener('click', () => {
+          state.stepIndex = real;
+          state.status = 'Paused';
+          stop();
+          renderCurrentStep();
+        });
+        dom.historyBody.appendChild(tr);
+      });
+    }
+
+    function renderCurrentStep() {
+      const s = state.steps[state.stepIndex];
+      if (!s) {
+        dom.stepCounter.textContent = '0 / 0';
+        dom.statusText.textContent = state.status;
+        dom.explainText.textContent = 'Build steps to begin.';
+        dom.pipelineText.textContent = 'Message -> Ciphertext -> Decrypted message';
+        renderCode();
+        drawFlow({ data: {} });
+        renderEEA([]);
+        renderBits({ bits: '' });
+        return;
+      }
+
+      dom.stepCounter.textContent = `${state.stepIndex + 1} / ${state.steps.length}`;
+      dom.statusText.textContent = state.status;
+      dom.explainText.textContent = s.action;
+      renderCode(s.line);
+      drawFlow(s);
+      renderEEA(s.eeaRows || []);
+      renderBits(s);
+
+      const d = s.data || {};
+      dom.nPhiText.textContent = Number.isFinite(d.n) ? `${d.n} / ${d.phi}` : '-';
+      dom.edText.textContent = Number.isFinite(d.e) ? `${d.e} / ${d.d ?? '-'}` : '-';
+      if (Array.isArray(d.encrypted) && Array.isArray(d.decrypted)) {
+        dom.pipelineText.textContent = `${(d.msg || []).join(',')} -> ${d.encrypted.join(',')} -> ${d.decrypted.join(',')}`;
+      }
+    }
+
+    function stop() {
+      if (state.timer) {
+        clearInterval(state.timer);
+        state.timer = null;
+      }
+    }
+
+    function nextStep() {
+      if (!state.steps.length) return;
+      if (state.stepIndex < state.steps.length - 1) {
+        state.stepIndex += 1;
+        renderCurrentStep();
+      } else {
+        state.status = 'Done';
+        stop();
+        renderCurrentStep();
+      }
+    }
+
+    function play() {
+      if (!state.steps.length) return;
+      stop();
+      state.status = 'Playing';
+      renderCurrentStep();
+      state.timer = setInterval(() => {
+        if (state.stepIndex >= state.steps.length - 1) {
+          state.status = 'Done';
+          stop();
+          renderCurrentStep();
+          return;
+        }
+        nextStep();
+      }, Math.round(850 / state.speed));
+    }
+
+    function reset() {
+      stop();
+      state.stepIndex = state.steps.length ? 0 : -1;
+      state.status = state.steps.length ? 'Ready' : 'Idle';
+      renderCurrentStep();
+    }
+
+    function applyPreset(name) {
+      const presets = {
+        small: { p: 5, q: 11, e: 3, m: '7' },
+        hello: { p: 7, q: 13, e: 5, m: '8,5,12,12,15' },
+        bigger: { p: 11, q: 17, e: 7, m: '3,1,20' }
+      };
+      const s = presets[name];
+      dom.pInput.value = String(s.p);
+      dom.qInput.value = String(s.q);
+      dom.eInput.value = String(s.e);
+      dom.msgInput.value = s.m;
+      buildSteps();
+    }
+
+    dom.speed.addEventListener('input', () => {
+      state.speed = Number(dom.speed.value);
+      dom.speedLabel.textContent = `${state.speed.toFixed(2)}x`;
+      if (state.timer) play();
+    });
+
+    dom.buildBtn.addEventListener('click', buildSteps);
+    dom.stepBtn.addEventListener('click', () => {
+      if (!state.steps.length) buildSteps();
+      state.status = 'Paused';
+      nextStep();
+    });
+    dom.playBtn.addEventListener('click', play);
+    dom.pauseBtn.addEventListener('click', () => {
+      stop();
+      state.status = 'Paused';
+      renderCurrentStep();
+    });
+    dom.resetBtn.addEventListener('click', reset);
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const target = link.getAttribute('href');
+        reset();
+        window.location.href = target;
+      });
+    });
+
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) {
+        window.location.reload();
+      }
+    });
+
+    renderCode();
+    applyPreset('small');
+  </script>
+</body>
+</html>

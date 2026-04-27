@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Closest Pair of Points (CLO-4)</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --line: #30363d;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --cyan: #58a6ff;
+      --green: #3fb950;
+      --red: #f85149;
+      --yellow: #d29922;
+      --orange: #db6d28;
+      --purple: #bc8cff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 18% 7%, rgba(88, 166, 255, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 92%, rgba(63, 185, 80, 0.13), transparent 42%),
+        var(--bg);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #0f1b2f;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      background: linear-gradient(135deg, #58a6ff, #bc8cff);
+      color: #0d1117;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .nav-title {
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-subtitle {
+      color: var(--muted);
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--text);
+      background: #18212b;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-link:hover { border-color: var(--cyan); }
+    .nav-link.active {
+      border-color: var(--cyan);
+      background: #22324a;
+      color: #ffffff;
+    }
+
+    .container { max-width: 1400px; margin: 0 auto; padding: 14px; }
+    .top, .panel, .box, details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .top { padding: 14px; margin-bottom: 12px; }
+    h1 { margin: 0 0 8px; color: #fff; font-size: 1.45rem; }
+    .objective { margin: 0; color: var(--muted); line-height: 1.45; }
+
+    .layout { display: grid; grid-template-columns: 420px 1fr; gap: 12px; }
+    .panel { padding: 12px; }
+
+    .howto {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(88, 166, 255, 0.08);
+      padding: 10px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .title { margin: 0 0 8px; color: #fff; font-size: 1rem; }
+    label { display: block; color: var(--muted); margin: 8px 0 4px; font-size: 0.88rem; }
+
+    input, button {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #0f141b;
+      color: var(--text);
+      padding: 8px 10px;
+      transition: border-color 0.2s ease;
+    }
+
+    .invalid { border-color: var(--red); }
+    .error { color: var(--red); min-height: 1.2em; font-size: 0.82rem; }
+
+    .btn { cursor: pointer; font-weight: 600; background: #18212b; }
+    .btn:hover { border-color: var(--cyan); }
+
+    .preset-grid, .controls {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .controls { grid-template-columns: repeat(3, 1fr); }
+
+    .status {
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.9rem;
+      display: grid;
+      gap: 4px;
+    }
+
+    .legend { margin-top: 8px; display: grid; gap: 4px; font-size: 0.86rem; }
+    .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+
+    .main-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10px; }
+    .box { padding: 10px; background: #0f141b; }
+
+    svg {
+      width: 100%;
+      height: 390px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #0d1117;
+    }
+
+    .code-line {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 8px;
+      border-radius: 6px;
+      padding: 4px 6px;
+      margin-bottom: 4px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.87rem;
+      color: #b8c0c7;
+    }
+
+    .code-line.active {
+      background: rgba(210, 153, 34, 0.25);
+      border-left: 3px solid var(--yellow);
+      color: #fff;
+    }
+
+    .muted { color: var(--muted); }
+
+    .stats {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      background: #111821;
+      font-size: 0.9rem;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: rgba(88, 166, 255, 0.12); }
+
+    details { margin-top: 10px; padding: 10px; }
+    summary { cursor: pointer; color: #fff; font-weight: 600; }
+
+    .complexity { margin-top: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #0f141b; line-height: 1.5; }
+
+    .lecture-notes-wide {
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(170deg, rgba(27, 39, 67, 0.82), rgba(15, 20, 27, 0.96));
+    }
+
+    .lecture-notes-wide summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lecture-notes-wide summary::-webkit-details-marker { display: none; }
+
+    .lecture-summary-title {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .lecture-summary-pill {
+      border: 1px solid #3e5f9b;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.74rem;
+      color: #9bc0ff;
+      background: rgba(22, 35, 59, 0.9);
+      white-space: nowrap;
+    }
+
+    .lecture-expand { display: inline-block; }
+    .lecture-collapse { display: none; }
+    .lecture-notes-wide[open] .lecture-expand { display: none; }
+    .lecture-notes-wide[open] .lecture-collapse { display: inline-block; }
+
+    .lecture-body { padding: 14px; }
+
+    .lecture-intro {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    .lecture-roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(160px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .road-chip {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.82rem;
+      color: #dce5ef;
+      background: rgba(17, 24, 33, 0.82);
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .road-chip:hover {
+      border-color: var(--cyan);
+      background: rgba(33, 52, 82, 0.88);
+    }
+
+    .lecture-anchor {
+      scroll-margin-top: 100px;
+    }
+
+    .lecture-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .lecture-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #111821;
+    }
+
+    .lecture-card h3 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .lecture-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .lecture-deep {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #111821;
+      padding: 10px;
+    }
+
+    .lecture-deep h3 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .lecture-deep p {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .lecture-deep p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 980px) {
+      .top-nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .lecture-roadmap-grid { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+      .lecture-grid { grid-template-columns: 1fr; }
+
+      .layout { grid-template-columns: 1fr; }
+      .main-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-brand">
+      <div class="nav-icon" aria-hidden="true">AV</div>
+      <div>
+        <div class="nav-title">Interactive Algorithms Learning Hub</div>
+        <div class="nav-subtitle">Instructor: Dr. Arash Kermani Kolankeh</div>
+      </div>
+    </div>
+    <nav class="nav-links" aria-label="Main">
+      <a class="nav-link" href="fft.html">Part 1: FFT</a>
+      <a class="nav-link" href="rsa.html">Part 2: RSA</a>
+      <a class="nav-link active" href="closest_pair.html">Part 3: Closest Pair</a>
+      <a class="nav-link" href="vertex_cover.html">Part 4: Vertex Cover</a>
+      <a class="nav-link" href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="top">
+      <h1>Closest Pair of Points - Divide & Conquer (CLO-4)</h1>
+      <p class="objective">By the end of this visualization, you will understand how recursive splitting and strip checks reduce closest-pair search from O(n²) to O(n log n).</p>
+    </section>
+
+    <details class="lecture-notes-wide" open>
+      <summary>
+        <span class="lecture-summary-title">Lecture Notes - Start Here</span>
+        <span class="lecture-summary-pill lecture-expand">Expand</span>
+        <span class="lecture-summary-pill lecture-collapse">Collapse</span>
+      </summary>
+      <div class="lecture-body">
+        <p class="lecture-intro">Use this as a classroom walkthrough before stepping the animation: understand where brute force is used, where divide-and-conquer gains speed, and why the strip check stays bounded.</p>
+
+        <div class="lecture-roadmap-grid">
+          <a class="road-chip" href="#cp-note-1">1. Why do we sort points by x-coordinate first?</a>
+          <a class="road-chip" href="#cp-note-2">2. What does splitting at the midpoint achieve?</a>
+          <a class="road-chip" href="#cp-note-3">3. How do left and right recursive calls cooperate?</a>
+          <a class="road-chip" href="#cp-note-4">4. Why do we take delta = min(deltaL, deltaR)?</a>
+          <a class="road-chip" href="#cp-note-5">5. Which points belong in the middle strip?</a>
+          <a class="road-chip" href="#cp-note-6">6. Why are only up to 7 neighbor checks needed?</a>
+          <a class="road-chip" href="#cp-note-7">7. How is the final closest distance selected?</a>
+          <a class="road-chip" href="#cp-note-8">8. How does this compare with brute-force O(n^2)?</a>
+        </div>
+
+        <div class="lecture-grid">
+          <article class="lecture-card lecture-anchor" id="cp-note-1">
+            <h3>Q1. Why do we sort points by x-coordinate first?</h3>
+            <p><strong>Answer:</strong> Sorting by x enables clean midpoint splitting for divide-and-conquer. Without this order, recursive partitioning and strip construction become inefficient.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="cp-note-2">
+            <h3>Q2. What does splitting at the midpoint achieve?</h3>
+            <p><strong>Answer:</strong> It divides the set into two smaller independent subproblems, allowing recursive closest-pair search. This is the foundation of the O(n log n) strategy.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="cp-note-3">
+            <h3>Q3. How do left and right recursive calls cooperate?</h3>
+            <p><strong>Answer:</strong> Each side returns its local minimum distance, and the algorithm keeps the smaller one as delta. Then it checks only cross-border candidates in the strip.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="cp-note-4">
+            <h3>Q4. Why do we take delta = min(deltaL, deltaR)?</h3>
+            <p><strong>Answer:</strong> The global closest pair must be at least as good as the best pair from either half. So delta is the best known bound before checking cross-midpoint pairs.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="cp-note-5">
+            <h3>Q5. Which points belong in the middle strip?</h3>
+            <p><strong>Answer:</strong> Only points whose x-distance from the midpoint is less than delta are included. Any cross pair farther than delta cannot improve the current best distance.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="cp-note-6">
+            <h3>Q6. Why are only up to 7 neighbor checks needed?</h3>
+            <p><strong>Answer:</strong> Geometric packing in the strip bounds how many nearby points can exist within delta distance. This constant bound keeps combine work linear at each recursion level.</p>
+          </article>
+        </div>
+
+        <div class="lecture-deep lecture-anchor" id="cp-note-7">
+          <h3>Q7. How is the final closest distance selected?</h3>
+          <p><strong>Answer:</strong> The algorithm compares the best left/right value delta with all valid strip candidates and returns the smallest distance found among them.</p>
+        </div>
+        <div class="lecture-deep lecture-anchor" id="cp-note-8" style="margin-top:8px;">
+          <h3>Q8. How does this compare with brute-force O(n^2)?</h3>
+          <p><strong>Answer:</strong> Brute force checks all pairs, while divide-and-conquer limits comparisons through recursion and strip geometry. That reduces complexity to O(n log n).</p>
+        </div>
+      </div>
+    </details>
+
+    <div class="layout">
+      <aside class="panel">
+        <div class="howto">
+          <strong>📋 How to Use:</strong><br>
+          1. Enter your own input OR click a preset example<br>
+          2. Click "Build Steps" to prepare the animation<br>
+          3. Use ▶ Play for auto-animation, or ⏭ Step for line-by-line<br>
+          4. Adjust speed with the slider (0.25x - 4x)<br>
+          5. Follow the highlighted pseudocode + explanation below<br>
+          6. Click any row in the History table to jump to that step
+        </div>
+
+        <h2 class="title">Custom Input</h2>
+        <label for="pointsInput">Points (format: x:y,x:y,... where each in [0,100])</label>
+        <input id="pointsInput" value="10:20,20:65,35:30,42:35,60:22,78:80" />
+        <div id="pointsError" class="error"></div>
+
+        <h2 class="title" style="margin-top: 10px;">Preset Examples</h2>
+        <div class="preset-grid">
+          <button class="btn" data-preset="simple">6 Points Simple</button>
+          <button class="btn" data-preset="strip">10 Points Strip Crossing</button>
+          <button class="btn" data-preset="deep">12 Points Deep Recursion</button>
+        </div>
+
+        <label for="speed">Speed: <span id="speedLabel">1.00x</span></label>
+        <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1" />
+
+        <div class="controls">
+          <button class="btn" id="buildBtn">🧱 Build Steps</button>
+          <button class="btn" id="stepBtn">⏭ Step</button>
+          <button class="btn" id="playBtn">▶ Play</button>
+          <button class="btn" id="pauseBtn">⏸ Pause</button>
+          <button class="btn" id="resetBtn">⟲ Reset</button>
+          <button class="btn" onclick="location.href='index.html'">🏠 Home</button>
+        </div>
+
+        <div class="status">
+          <div>Step: <strong id="stepCounter">0 / 0</strong></div>
+          <div>Status: <strong id="statusText">Idle</strong></div>
+        </div>
+
+        <div class="legend">
+          <div><span class="dot" style="background:#58a6ff"></span>Left half points</div>
+          <div><span class="dot" style="background:#bc8cff"></span>Right half points</div>
+          <div><span class="dot" style="background:#d29922"></span>Strip region</div>
+          <div><span class="dot" style="background:#3fb950"></span>Current best pair</div>
+          <div><span class="dot" style="background:#f85149"></span>Pair being checked</div>
+        </div>
+
+        <details>
+          <summary>Overview</summary>
+          <p class="muted">Sort points by x, split recursively, solve left and right, and let delta be the smaller distance. Only points near the split line (the strip) are candidates for cross-side improvements; after sorting strip points by y, each point checks up to 7 successors.</p>
+        </details>
+
+        <div class="complexity">
+          <strong>⏱ Time Complexity</strong><br>
+          Best/Average/Worst: O(n log n)<br>
+          Brute Force baseline: O(n²)<br>
+          <strong>💾 Space Complexity:</strong> O(n)
+        </div>
+
+      </aside>
+
+      <main class="panel">
+        <div class="main-grid">
+          <section class="box">
+            <h2 class="title">2D Point Plot</h2>
+            <svg id="plotSvg" viewBox="0 0 700 390"></svg>
+          </section>
+
+          <section class="box">
+            <h2 class="title">Pseudocode</h2>
+            <div id="code"></div>
+            <div class="box" style="margin-top:10px;">
+              <strong>Step Explanation</strong>
+              <p id="explainText" class="muted">Build steps to begin.</p>
+            </div>
+            <div class="box" style="margin-top:10px;">
+              <strong>Recursion Tree</strong>
+              <pre id="treeText" class="muted" style="margin:0; white-space:pre-wrap;"></pre>
+            </div>
+          </section>
+        </div>
+
+        <section class="stats">
+          <div class="kpi">Comparisons<br><strong id="cmpCount">0</strong></div>
+          <div class="kpi">Recursive Calls<br><strong id="recCount">0</strong></div>
+          <div class="kpi">Strip Checks<br><strong id="stripCount">0</strong></div>
+          <div class="kpi">Current δ<br><strong id="deltaText">-</strong></div>
+        </section>
+
+        <section class="box" style="margin-top:10px;">
+          <h2 class="title">History (click row to jump)</h2>
+          <div style="max-height: 230px; overflow:auto;">
+            <table>
+              <thead><tr><th>#</th><th>Action</th><th>δ</th><th>Active Points</th></tr></thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const pseudocode = [
+      'Sort P by x-coordinate',
+      'return ClosestPairRec(P)',
+      'if |P| <= 3: return BruteForce(P)',
+      'mid = |P| / 2',
+      'midPoint = P[mid]',
+      'deltaL = ClosestPairRec(left)',
+      'deltaR = ClosestPairRec(right)',
+      'delta = min(deltaL, deltaR)',
+      'Build strip S where |x - midX| < delta',
+      'Sort S by y-coordinate',
+      'for each point p in S:',
+      '  check next 7 points',
+      '  update delta if closer pair found',
+      'return delta'
+    ];
+
+    const state = {
+      points: [],
+      steps: [],
+      stepIndex: -1,
+      timer: null,
+      speed: 1,
+      status: 'Idle'
+    };
+
+    const dom = {
+      pointsInput: document.getElementById('pointsInput'),
+      pointsError: document.getElementById('pointsError'),
+      speed: document.getElementById('speed'),
+      speedLabel: document.getElementById('speedLabel'),
+      buildBtn: document.getElementById('buildBtn'),
+      stepBtn: document.getElementById('stepBtn'),
+      playBtn: document.getElementById('playBtn'),
+      pauseBtn: document.getElementById('pauseBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      stepCounter: document.getElementById('stepCounter'),
+      statusText: document.getElementById('statusText'),
+      code: document.getElementById('code'),
+      explainText: document.getElementById('explainText'),
+      treeText: document.getElementById('treeText'),
+      plotSvg: document.getElementById('plotSvg'),
+      cmpCount: document.getElementById('cmpCount'),
+      recCount: document.getElementById('recCount'),
+      stripCount: document.getElementById('stripCount'),
+      deltaText: document.getElementById('deltaText'),
+      historyBody: document.getElementById('historyBody')
+    };
+
+    function dist(a, b) {
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
+    function parsePoints(text) {
+      const raw = text.split(',').map(s => s.trim()).filter(Boolean);
+      if (raw.length < 2) return { ok: false, error: 'Need at least 2 points.' };
+      const points = [];
+      for (let i = 0; i < raw.length; i++) {
+        const m = raw[i].match(/^(-?\d+(?:\.\d+)?)\s*[: ]\s*(-?\d+(?:\.\d+)?)$/);
+        if (!m) return { ok: false, error: `Invalid point token: ${raw[i]}` };
+        const x = Number(m[1]);
+        const y = Number(m[2]);
+        if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || x > 100 || y < 0 || y > 100) {
+          return { ok: false, error: 'All coordinates must be numeric and within [0,100].' };
+        }
+        points.push({ id: i, x, y });
+      }
+      return { ok: true, points };
+    }
+
+    function setValidation(ok, msg) {
+      dom.pointsInput.classList.toggle('invalid', !ok);
+      dom.pointsError.textContent = ok ? '' : msg;
+    }
+
+    function mapToSvg(p) {
+      return {
+        x: 40 + p.x * 6.2,
+        y: 360 - p.y * 3.2
+      };
+    }
+
+    function renderCode(active = -1) {
+      dom.code.innerHTML = '';
+      pseudocode.forEach((line, i) => {
+        const row = document.createElement('div');
+        row.className = `code-line ${active === i + 1 ? 'active' : ''}`;
+        row.title = `Line ${i + 1}`;
+        row.innerHTML = `<span>${i + 1}.</span><span>${line}</span>`;
+        dom.code.appendChild(row);
+      });
+    }
+
+    function makeStep(data) {
+      state.steps.push({
+        line: data.line,
+        action: data.action,
+        delta: data.delta,
+        bestPair: data.bestPair ? [data.bestPair[0].id, data.bestPair[1].id] : null,
+        comparePair: data.comparePair ? [data.comparePair[0].id, data.comparePair[1].id] : null,
+        midX: data.midX ?? null,
+        stripDelta: data.stripDelta ?? null,
+        leftIds: data.leftIds || [],
+        rightIds: data.rightIds || [],
+        activeIds: data.activeIds || state.points.map(p => p.id),
+        recCalls: data.recCalls || 0,
+        comparisons: data.comparisons || 0,
+        stripChecks: data.stripChecks || 0,
+        treeText: data.treeText || ''
+      });
+    }
+
+    function bruteForce(arr, counters, treePrefix, depth) {
+      let best = { d: Infinity, pair: null };
+      makeStep({
+        line: 3,
+        action: `Brute-force on ${arr.length} point(s)`,
+        delta: best.d,
+        activeIds: arr.map(p => p.id),
+        comparisons: counters.comparisons,
+        recCalls: counters.recCalls,
+        stripChecks: counters.stripChecks,
+        treeText: counters.tree.join('\n')
+      });
+
+      for (let i = 0; i < arr.length; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+          counters.comparisons += 1;
+          const d = dist(arr[i], arr[j]);
+          makeStep({
+            line: 3,
+            action: `Compare P${arr[i].id} and P${arr[j].id} in base case`,
+            delta: best.d,
+            comparePair: [arr[i], arr[j]],
+            bestPair: best.pair,
+            activeIds: arr.map(p => p.id),
+            comparisons: counters.comparisons,
+            recCalls: counters.recCalls,
+            stripChecks: counters.stripChecks,
+            treeText: counters.tree.join('\n')
+          });
+          if (d < best.d) best = { d, pair: [arr[i], arr[j]] };
+        }
+      }
+
+      return best;
+    }
+
+    function solveRecursive(arr, counters, depth) {
+      counters.recCalls += 1;
+      const prefix = `${'  '.repeat(depth)}- n=${arr.length}`;
+      counters.tree.push(prefix);
+
+      if (arr.length <= 3) {
+        return bruteForce(arr, counters, prefix, depth);
+      }
+
+      const mid = Math.floor(arr.length / 2);
+      const left = arr.slice(0, mid);
+      const right = arr.slice(mid);
+      const midX = arr[mid].x;
+
+      makeStep({
+        line: 4,
+        action: `Split at mid index ${mid}`,
+        midX,
+        leftIds: left.map(p => p.id),
+        rightIds: right.map(p => p.id),
+        activeIds: arr.map(p => p.id),
+        comparisons: counters.comparisons,
+        recCalls: counters.recCalls,
+        stripChecks: counters.stripChecks,
+        treeText: counters.tree.join('\n')
+      });
+
+      makeStep({
+        line: 5,
+        action: `midPoint.x = ${midX.toFixed(2)}`,
+        midX,
+        leftIds: left.map(p => p.id),
+        rightIds: right.map(p => p.id),
+        activeIds: arr.map(p => p.id),
+        comparisons: counters.comparisons,
+        recCalls: counters.recCalls,
+        stripChecks: counters.stripChecks,
+        treeText: counters.tree.join('\n')
+      });
+
+      makeStep({
+        line: 6,
+        action: 'Recurse left half',
+        midX,
+        leftIds: left.map(p => p.id),
+        rightIds: right.map(p => p.id),
+        activeIds: left.map(p => p.id),
+        comparisons: counters.comparisons,
+        recCalls: counters.recCalls,
+        stripChecks: counters.stripChecks,
+        treeText: counters.tree.join('\n')
+      });
+      const leftRes = solveRecursive(left, counters, depth + 1);
+
+      makeStep({
+        line: 7,
+        action: 'Recurse right half',
+        midX,
+        leftIds: left.map(p => p.id),
+        rightIds: right.map(p => p.id),
+        activeIds: right.map(p => p.id),
+        comparisons: counters.comparisons,
+        recCalls: counters.recCalls,
+        stripChecks: counters.stripChecks,
+        treeText: counters.tree.join('\n')
+      });
+      const rightRes = solveRecursive(right, counters, depth + 1);
+
+      let best = leftRes.d <= rightRes.d ? leftRes : rightRes;
+      makeStep({
+        line: 8,
+        action: `delta = min(${leftRes.d.toFixed(3)}, ${rightRes.d.toFixed(3)}) = ${best.d.toFixed(3)}`,
+        delta: best.d,
+        bestPair: best.pair,
+        midX,
+        leftIds: left.map(p => p.id),
+        rightIds: right.map(p => p.id),
+        activeIds: arr.map(p => p.id),
+        comparisons: counters.comparisons,
+        recCalls: counters.recCalls,
+        stripChecks: counters.stripChecks,
+        treeText: counters.tree.join('\n')
+      });
+
+      const strip = arr.filter(p => Math.abs(p.x - midX) < best.d).sort((a, b) => a.y - b.y);
+      makeStep({
+        line: 9,
+        action: `Build strip with ${strip.length} point(s)` ,
+        delta: best.d,
+        bestPair: best.pair,
+        midX,
+        stripDelta: best.d,
+        activeIds: strip.map(p => p.id),
+        leftIds: left.map(p => p.id),
+        rightIds: right.map(p => p.id),
+        comparisons: counters.comparisons,
+        recCalls: counters.recCalls,
+        stripChecks: counters.stripChecks,
+        treeText: counters.tree.join('\n')
+      });
+
+      makeStep({
+        line: 10,
+        action: 'Sort strip by y',
+        delta: best.d,
+        bestPair: best.pair,
+        midX,
+        stripDelta: best.d,
+        activeIds: strip.map(p => p.id),
+        comparisons: counters.comparisons,
+        recCalls: counters.recCalls,
+        stripChecks: counters.stripChecks,
+        treeText: counters.tree.join('\n')
+      });
+
+      for (let i = 0; i < strip.length; i++) {
+        makeStep({
+          line: 11,
+          action: `Strip anchor point P${strip[i].id}`,
+          delta: best.d,
+          bestPair: best.pair,
+          midX,
+          stripDelta: best.d,
+          activeIds: strip.map(p => p.id),
+          comparisons: counters.comparisons,
+          recCalls: counters.recCalls,
+          stripChecks: counters.stripChecks,
+          treeText: counters.tree.join('\n')
+        });
+        for (let j = i + 1; j < Math.min(i + 8, strip.length); j++) {
+          counters.comparisons += 1;
+          counters.stripChecks += 1;
+          const d = dist(strip[i], strip[j]);
+          makeStep({
+            line: 12,
+            action: `Check P${strip[i].id} with P${strip[j].id} in strip`,
+            delta: best.d,
+            comparePair: [strip[i], strip[j]],
+            bestPair: best.pair,
+            midX,
+            stripDelta: best.d,
+            activeIds: strip.map(p => p.id),
+            comparisons: counters.comparisons,
+            recCalls: counters.recCalls,
+            stripChecks: counters.stripChecks,
+            treeText: counters.tree.join('\n')
+          });
+          if (d < best.d) {
+            best = { d, pair: [strip[i], strip[j]] };
+            makeStep({
+              line: 13,
+              action: `Update delta to ${d.toFixed(3)}`,
+              delta: best.d,
+              bestPair: best.pair,
+              comparePair: [strip[i], strip[j]],
+              midX,
+              stripDelta: best.d,
+              activeIds: strip.map(p => p.id),
+              comparisons: counters.comparisons,
+              recCalls: counters.recCalls,
+              stripChecks: counters.stripChecks,
+              treeText: counters.tree.join('\n')
+            });
+          }
+        }
+      }
+
+      makeStep({
+        line: 14,
+        action: `Return delta = ${best.d.toFixed(3)}`,
+        delta: best.d,
+        bestPair: best.pair,
+        midX,
+        stripDelta: best.d,
+        activeIds: arr.map(p => p.id),
+        leftIds: left.map(p => p.id),
+        rightIds: right.map(p => p.id),
+        comparisons: counters.comparisons,
+        recCalls: counters.recCalls,
+        stripChecks: counters.stripChecks,
+        treeText: counters.tree.join('\n')
+      });
+
+      return best;
+    }
+
+    function buildSteps() {
+      stop();
+      const parsed = parsePoints(dom.pointsInput.value);
+      if (!parsed.ok) {
+        setValidation(false, parsed.error);
+        applyPreset('simple');
+        return;
+      }
+      setValidation(true, '');
+      state.points = parsed.points;
+      state.steps = [];
+      state.stepIndex = 0;
+
+      const sorted = [...state.points].sort((a, b) => a.x - b.x || a.y - b.y);
+      const counters = { comparisons: 0, recCalls: 0, stripChecks: 0, tree: [] };
+
+      makeStep({
+        line: 1,
+        action: 'Sort points by x-coordinate',
+        activeIds: sorted.map(p => p.id),
+        comparisons: 0,
+        recCalls: 0,
+        stripChecks: 0,
+        treeText: ''
+      });
+
+      makeStep({
+        line: 2,
+        action: 'Start recursive closest-pair search',
+        activeIds: sorted.map(p => p.id),
+        comparisons: 0,
+        recCalls: 0,
+        stripChecks: 0,
+        treeText: ''
+      });
+
+      const res = solveRecursive(sorted, counters, 0);
+
+      makeStep({
+        line: 14,
+        action: `Final closest pair distance = ${res.d.toFixed(3)}`,
+        delta: res.d,
+        bestPair: res.pair,
+        activeIds: sorted.map(p => p.id),
+        comparisons: counters.comparisons,
+        recCalls: counters.recCalls,
+        stripChecks: counters.stripChecks,
+        treeText: counters.tree.join('\n')
+      });
+
+      state.status = 'Ready';
+      renderCurrentStep();
+      renderHistory();
+    }
+
+    function drawPlot() {
+      const step = state.steps[state.stepIndex] || null;
+      let svg = '';
+
+      for (let x = 0; x <= 100; x += 10) {
+        const sx = 40 + x * 6.2;
+        svg += `<line x1="${sx}" y1="40" x2="${sx}" y2="360" stroke="#202833" stroke-width="1"/>`;
+      }
+      for (let y = 0; y <= 100; y += 10) {
+        const sy = 360 - y * 3.2;
+        svg += `<line x1="40" y1="${sy}" x2="660" y2="${sy}" stroke="#202833" stroke-width="1"/>`;
+      }
+
+      svg += `<rect x="40" y="40" width="620" height="320" fill="none" stroke="#30363d" stroke-width="1.4"/>`;
+
+      if (step && Number.isFinite(step.midX)) {
+        const x = 40 + step.midX * 6.2;
+        svg += `<line x1="${x}" y1="40" x2="${x}" y2="360" stroke="#d29922" stroke-width="2" stroke-dasharray="6,6"/>`;
+      }
+
+      if (step && Number.isFinite(step.stripDelta) && Number.isFinite(step.midX)) {
+        const leftX = 40 + Math.max(0, step.midX - step.stripDelta) * 6.2;
+        const rightX = 40 + Math.min(100, step.midX + step.stripDelta) * 6.2;
+        svg += `<rect x="${leftX}" y="40" width="${Math.max(2, rightX - leftX)}" height="320" fill="rgba(210,153,34,0.15)" stroke="#d29922" stroke-dasharray="5,4"/>`;
+      }
+
+      const pointMap = new Map(state.points.map(p => [p.id, p]));
+      const left = new Set(step ? step.leftIds : []);
+      const right = new Set(step ? step.rightIds : []);
+
+      state.points.forEach(p => {
+        const sp = mapToSvg(p);
+        let fill = '#0f141b';
+        let stroke = '#8b949e';
+        if (left.has(p.id)) { stroke = '#58a6ff'; }
+        if (right.has(p.id)) { stroke = '#bc8cff'; }
+        if (step && step.activeIds.includes(p.id)) { fill = 'rgba(88,166,255,0.22)'; }
+
+        svg += `<circle cx="${sp.x}" cy="${sp.y}" r="7" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+        svg += `<text x="${sp.x + 9}" y="${sp.y - 9}" font-size="11" fill="#c9d1d9">P${p.id}</text>`;
+      });
+
+      if (step && step.bestPair) {
+        const a = mapToSvg(pointMap.get(step.bestPair[0]));
+        const b = mapToSvg(pointMap.get(step.bestPair[1]));
+        svg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#3fb950" stroke-width="3"/>`;
+      }
+
+      if (step && step.comparePair) {
+        const a = mapToSvg(pointMap.get(step.comparePair[0]));
+        const b = mapToSvg(pointMap.get(step.comparePair[1]));
+        svg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#f85149" stroke-width="2" stroke-dasharray="4,3"/>`;
+      }
+
+      dom.plotSvg.innerHTML = svg;
+    }
+
+    function renderHistory() {
+      const recent = state.steps.slice(Math.max(0, state.steps.length - 30));
+      dom.historyBody.innerHTML = '';
+      recent.forEach((s, i) => {
+        const real = state.steps.length - recent.length + i;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${real + 1}</td><td>${s.action}</td><td>${Number.isFinite(s.delta) ? s.delta.toFixed(3) : '-'}</td><td>${s.activeIds.length}</td>`;
+        tr.addEventListener('click', () => {
+          state.stepIndex = real;
+          state.status = 'Paused';
+          stop();
+          renderCurrentStep();
+        });
+        dom.historyBody.appendChild(tr);
+      });
+    }
+
+    function renderCurrentStep() {
+      const s = state.steps[state.stepIndex];
+      if (!s) {
+        dom.stepCounter.textContent = '0 / 0';
+        dom.statusText.textContent = state.status;
+        dom.explainText.textContent = 'Build steps to begin.';
+        dom.treeText.textContent = '';
+        renderCode();
+        drawPlot();
+        return;
+      }
+
+      dom.stepCounter.textContent = `${state.stepIndex + 1} / ${state.steps.length}`;
+      dom.statusText.textContent = state.status;
+      dom.explainText.textContent = s.action;
+      dom.cmpCount.textContent = String(s.comparisons);
+      dom.recCount.textContent = String(s.recCalls);
+      dom.stripCount.textContent = String(s.stripChecks);
+      dom.deltaText.textContent = Number.isFinite(s.delta) ? s.delta.toFixed(3) : '-';
+      dom.treeText.textContent = s.treeText;
+      renderCode(s.line);
+      drawPlot();
+    }
+
+    function stop() {
+      if (state.timer) {
+        clearInterval(state.timer);
+        state.timer = null;
+      }
+    }
+
+    function nextStep() {
+      if (!state.steps.length) return;
+      if (state.stepIndex < state.steps.length - 1) {
+        state.stepIndex += 1;
+        renderCurrentStep();
+      } else {
+        state.status = 'Done';
+        stop();
+        renderCurrentStep();
+      }
+    }
+
+    function play() {
+      if (!state.steps.length) return;
+      stop();
+      state.status = 'Playing';
+      renderCurrentStep();
+      state.timer = setInterval(() => {
+        if (state.stepIndex >= state.steps.length - 1) {
+          state.status = 'Done';
+          stop();
+          renderCurrentStep();
+          return;
+        }
+        nextStep();
+      }, Math.round(850 / state.speed));
+    }
+
+    function reset() {
+      stop();
+      state.stepIndex = state.steps.length ? 0 : -1;
+      state.status = state.steps.length ? 'Ready' : 'Idle';
+      renderCurrentStep();
+    }
+
+    function applyPreset(name) {
+      const map = {
+        simple: '10:20,20:65,35:30,42:35,60:22,78:80',
+        strip: '6:8,12:32,18:66,33:40,47:43,49:44,52:46,69:17,77:72,90:52',
+        deep: '5:12,12:78,18:31,24:60,33:35,39:36,45:11,54:67,61:41,73:74,84:22,93:56'
+      };
+      dom.pointsInput.value = map[name];
+      buildSteps();
+    }
+
+    dom.speed.addEventListener('input', () => {
+      state.speed = Number(dom.speed.value);
+      dom.speedLabel.textContent = `${state.speed.toFixed(2)}x`;
+      if (state.timer) play();
+    });
+
+    dom.buildBtn.addEventListener('click', buildSteps);
+    dom.stepBtn.addEventListener('click', () => {
+      if (!state.steps.length) buildSteps();
+      state.status = 'Paused';
+      nextStep();
+    });
+    dom.playBtn.addEventListener('click', play);
+    dom.pauseBtn.addEventListener('click', () => {
+      stop();
+      state.status = 'Paused';
+      renderCurrentStep();
+    });
+    dom.resetBtn.addEventListener('click', reset);
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const target = link.getAttribute('href');
+        reset();
+        window.location.href = target;
+      });
+    });
+
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) {
+        window.location.reload();
+      }
+    });
+
+    renderCode();
+    applyPreset('simple');
+  </script>
+</body>
+</html>

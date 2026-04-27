@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2-Approximation for Vertex Cover (CLO-5)</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --line: #30363d;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --cyan: #58a6ff;
+      --green: #3fb950;
+      --red: #f85149;
+      --yellow: #d29922;
+      --orange: #db6d28;
+      --purple: #bc8cff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 2%, rgba(88, 166, 255, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 98%, rgba(219, 109, 40, 0.12), transparent 44%),
+        var(--bg);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #0f1b2f;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      background: linear-gradient(135deg, #58a6ff, #bc8cff);
+      color: #0d1117;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .nav-title {
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-subtitle {
+      color: var(--muted);
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--text);
+      background: #18212b;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-link:hover { border-color: var(--cyan); }
+    .nav-link.active {
+      border-color: var(--cyan);
+      background: #22324a;
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .top {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      color: #fff;
+      font-size: 1.45rem;
+    }
+
+    .objective { color: var(--muted); line-height: 1.45; margin: 0; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 12px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      padding: 12px;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .howto {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: rgba(88, 166, 255, 0.08);
+      line-height: 1.45;
+      font-size: 0.9rem;
+    }
+
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin: 8px 0 4px; }
+
+    input, button {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #0f141b;
+      color: var(--text);
+      padding: 8px 10px;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus { outline: none; border-color: var(--cyan); }
+
+    .invalid { border-color: var(--red); }
+    .error { color: var(--red); font-size: 0.82rem; min-height: 1.2em; margin-top: 4px; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      cursor: pointer;
+      font-weight: 600;
+      background: #18212b;
+    }
+
+    .btn:hover { border-color: var(--cyan); }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .status {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      margin-top: 8px;
+      display: grid;
+      gap: 4px;
+      font-size: 0.9rem;
+    }
+
+    .legend {
+      margin-top: 8px;
+      display: grid;
+      gap: 4px;
+      font-size: 0.86rem;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .viz-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 10px;
+    }
+
+    .viz-box, .code-box, .explain, .stats, .history, .complexity, details {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0f141b;
+      padding: 10px;
+    }
+
+    svg {
+      width: 100%;
+      height: 380px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0d1117;
+    }
+
+    .code-line {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 8px;
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.88rem;
+      color: #b7c0c8;
+      margin-bottom: 4px;
+      transition: background 0.2s ease;
+    }
+
+    .code-line.active {
+      background: rgba(210, 153, 34, 0.25);
+      color: #fff;
+      border-left: 3px solid var(--yellow);
+    }
+
+    .muted { color: var(--muted); }
+
+    .stats {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      background: #111821;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 6px; border-bottom: 1px solid var(--line); text-align: left; }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: rgba(88, 166, 255, 0.12); }
+
+    details { margin-top: 10px; }
+    summary { cursor: pointer; color: #fff; font-weight: 600; }
+
+    .complexity { margin-top: 10px; line-height: 1.5; }
+
+    .lecture-notes-wide {
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(170deg, rgba(27, 39, 67, 0.82), rgba(15, 20, 27, 0.96));
+    }
+
+    .lecture-notes-wide summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lecture-notes-wide summary::-webkit-details-marker { display: none; }
+
+    .lecture-summary-title {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .lecture-summary-pill {
+      border: 1px solid #3e5f9b;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.74rem;
+      color: #9bc0ff;
+      background: rgba(22, 35, 59, 0.9);
+      white-space: nowrap;
+    }
+
+    .lecture-expand { display: inline-block; }
+    .lecture-collapse { display: none; }
+    .lecture-notes-wide[open] .lecture-expand { display: none; }
+    .lecture-notes-wide[open] .lecture-collapse { display: inline-block; }
+
+    .lecture-body { padding: 14px; }
+
+    .lecture-intro {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    .lecture-roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(160px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .road-chip {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.82rem;
+      color: #dce5ef;
+      background: rgba(17, 24, 33, 0.82);
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .road-chip:hover {
+      border-color: var(--cyan);
+      background: rgba(33, 52, 82, 0.88);
+    }
+
+    .lecture-anchor {
+      scroll-margin-top: 100px;
+    }
+
+    .lecture-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .lecture-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #111821;
+    }
+
+    .lecture-card h3 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .lecture-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .lecture-deep {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #111821;
+      padding: 10px;
+    }
+
+    .lecture-deep h3 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .lecture-deep p {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .lecture-deep p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 980px) {
+      .top-nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .lecture-roadmap-grid { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+      .lecture-grid { grid-template-columns: 1fr; }
+
+      .grid { grid-template-columns: 1fr; }
+      .viz-wrap { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-brand">
+      <div class="nav-icon" aria-hidden="true">AV</div>
+      <div>
+        <div class="nav-title">Interactive Algorithms Learning Hub</div>
+        <div class="nav-subtitle">Instructor: Dr. Arash Kermani Kolankeh</div>
+      </div>
+    </div>
+    <nav class="nav-links" aria-label="Main">
+      <a class="nav-link" href="fft.html">Part 1: FFT</a>
+      <a class="nav-link" href="rsa.html">Part 2: RSA</a>
+      <a class="nav-link" href="closest_pair.html">Part 3: Closest Pair</a>
+      <a class="nav-link active" href="vertex_cover.html">Part 4: Vertex Cover</a>
+      <a class="nav-link" href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="top">
+      <h1>2-Approximation for Vertex Cover (CLO-5)</h1>
+      <p class="objective">By the end of this visualization, you will understand how repeatedly selecting an arbitrary edge and adding both endpoints yields a valid cover with size at most 2 x OPT.</p>
+    </section>
+
+    <details class="lecture-notes-wide" open>
+      <summary>
+        <span class="lecture-summary-title">Lecture Notes - Start Here</span>
+        <span class="lecture-summary-pill lecture-expand">Expand</span>
+        <span class="lecture-summary-pill lecture-collapse">Collapse</span>
+      </summary>
+      <div class="lecture-body">
+        <p class="lecture-intro">This section gives the full approximation narrative: how the greedy edge-picking routine works, why the output is always a cover, and where the 2-approximation proof comes from.</p>
+
+        <div class="lecture-roadmap-grid">
+          <a class="road-chip" href="#vc-note-1">1. How do we choose an uncovered edge (u, v)?</a>
+          <a class="road-chip" href="#vc-note-2">2. Why do we add both u and v to cover C?</a>
+          <a class="road-chip" href="#vc-note-3">3. Which incident edges disappear after that choice?</a>
+          <a class="road-chip" href="#vc-note-4">4. When do we stop the repeat process?</a>
+          <a class="road-chip" href="#vc-note-5">5. How does the selected-edge set form a matching?</a>
+          <a class="road-chip" href="#vc-note-6">6. Why is OPT at least the matching size?</a>
+          <a class="road-chip" href="#vc-note-7">7. Where does the 2-approximation ratio come from?</a>
+          <a class="road-chip" href="#vc-note-8">8. How can we verify every edge is covered?</a>
+        </div>
+
+        <div class="lecture-grid">
+          <article class="lecture-card lecture-anchor" id="vc-note-1">
+            <h3>Q1. How do we choose an uncovered edge (u, v)?</h3>
+            <p><strong>Answer:</strong> At each step, pick any remaining uncovered edge from the graph. The algorithm does not require a special choice rule to preserve correctness or the 2-approximation guarantee.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="vc-note-2">
+            <h3>Q2. Why do we add both u and v to cover C?</h3>
+            <p><strong>Answer:</strong> Adding both endpoints immediately covers the chosen edge and all adjacent edges touching u or v. This step is the core move that makes the approximation proof simple.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="vc-note-3">
+            <h3>Q3. Which incident edges disappear after that choice?</h3>
+            <p><strong>Answer:</strong> Every edge touching either selected endpoint is removed from the remaining edge set. Those edges are already covered once u and v are in C.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="vc-note-4">
+            <h3>Q4. When do we stop the repeat process?</h3>
+            <p><strong>Answer:</strong> Stop when no edges remain. At that moment, every original edge has at least one endpoint in C, so C is a valid vertex cover.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="vc-note-5">
+            <h3>Q5. How does the selected-edge set form a matching?</h3>
+            <p><strong>Answer:</strong> Because incident edges are removed after each pick, later chosen edges cannot share endpoints with earlier chosen edges. Therefore, selected edges are pairwise disjoint, forming a matching.</p>
+          </article>
+          <article class="lecture-card lecture-anchor" id="vc-note-6">
+            <h3>Q6. Why is OPT at least the matching size?</h3>
+            <p><strong>Answer:</strong> Any vertex cover must include at least one endpoint of each edge in a matching. Since matching edges are disjoint, that requires at least one distinct cover choice per matched edge.</p>
+          </article>
+        </div>
+
+        <div class="lecture-deep lecture-anchor" id="vc-note-7">
+          <h3>Q7. Where does the 2-approximation ratio come from?</h3>
+          <p><strong>Answer:</strong> If M is the selected matching, the algorithm returns 2|M| vertices, while any optimal cover must be at least |M|. So |C| <= 2 * OPT.</p>
+        </div>
+        <div class="lecture-deep lecture-anchor" id="vc-note-8" style="margin-top:8px;">
+          <h3>Q8. How can we verify every edge is covered?</h3>
+          <p><strong>Answer:</strong> Check each original edge and confirm at least one endpoint is in C. In this algorithm, termination with an empty edge set guarantees that property.</p>
+        </div>
+      </div>
+    </details>
+
+    <div class="grid">
+      <aside class="panel">
+        <div class="howto">
+          <strong>📋 How to Use:</strong><br>
+          1. Enter your own input or click a preset example<br>
+          2. Click "Build Steps" to prepare the animation<br>
+          3. Use ▶ Play for auto-animation, or ⏭ Step for line-by-line<br>
+          4. Adjust speed with the slider (0.25x - 4x)<br>
+          5. Follow the highlighted pseudocode + explanation below<br>
+          6. Click any row in the History table to jump to that step
+        </div>
+
+        <h2 class="section-title">Custom Input</h2>
+        <label for="edgeInput">Edges (format: 0-1,1-2,2-3)</label>
+        <input id="edgeInput" value="0-1,1-2,2-0" />
+        <div id="edgeError" class="error"></div>
+
+        <div class="row">
+          <div>
+            <label for="edgeU">Add Edge u</label>
+            <input id="edgeU" type="number" min="0" value="0" />
+          </div>
+          <div>
+            <label for="edgeV">Add Edge v</label>
+            <input id="edgeV" type="number" min="0" value="1" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="addNodeBtn">➕ Add Node</button>
+          <button class="btn" id="addEdgeBtn">🔗 Add Edge</button>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 10px;">Preset Examples</h2>
+        <div class="preset-grid">
+          <button class="btn" data-preset="triangle">Triangle Graph</button>
+          <button class="btn" data-preset="path">Path Graph (5)</button>
+          <button class="btn" data-preset="petersen">Petersen-like (10)</button>
+        </div>
+
+        <label for="speed" style="margin-top: 10px;">Speed: <span id="speedLabel">1.00x</span></label>
+        <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1" />
+
+        <div class="control-row">
+          <button class="btn" id="buildBtn">🧱 Build Steps</button>
+          <button class="btn" id="stepBtn">⏭ Step</button>
+          <button class="btn" id="playBtn">▶ Play</button>
+          <button class="btn" id="pauseBtn">⏸ Pause</button>
+          <button class="btn" id="resetBtn">⟲ Reset</button>
+          <button class="btn" id="homeBtn" onclick="location.href='index.html'">🏠 Home</button>
+        </div>
+
+        <div class="status">
+          <div>Step: <strong id="stepCounter">0 / 0</strong></div>
+          <div>Status: <strong id="statusText">Idle</strong></div>
+        </div>
+
+        <div class="legend">
+          <div><span class="dot" style="background:#8b949e"></span>Default node/edge</div>
+          <div><span class="dot" style="background:#3fb950"></span>Vertex in cover</div>
+          <div><span class="dot" style="background:#d29922"></span>Picked edge</div>
+          <div><span class="dot" style="background:#f85149"></span>Removed edge</div>
+          <div><span class="dot" style="background:#bc8cff"></span>Matching edge</div>
+        </div>
+
+        <details>
+          <summary>Overview</summary>
+          <p class="muted">At each iteration, pick any uncovered edge (u, v), add both u and v to C, then remove all edges touching u or v. Chosen edges are disjoint, so they form a matching M. Since any cover must include at least one endpoint of each edge in M, OPT ≥ |M| and |C| = 2|M| ≤ 2·OPT.</p>
+        </details>
+
+        <div class="complexity">
+          <strong>⏱ Time Complexity:</strong> O(V + E)<br>
+          <strong>💾 Space Complexity:</strong> O(V + E)<br>
+          <strong>Approximation Ratio:</strong> ≤ 2 x OPT
+        </div>
+
+      </aside>
+
+      <main class="panel">
+        <div class="viz-wrap">
+          <section class="viz-box">
+            <h2 class="section-title">Graph Visualization</h2>
+            <svg id="graphSvg" viewBox="0 0 700 380"></svg>
+          </section>
+
+          <section class="code-box">
+            <h2 class="section-title">Pseudocode</h2>
+            <div id="code"></div>
+            <div class="explain" style="margin-top: 10px;">
+              <strong>Step Explanation</strong>
+              <p id="explainText" class="muted">Build steps to begin.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="stats">
+          <div class="kpi">Cover Size<br><strong id="coverSize">0</strong></div>
+          <div class="kpi">Matching Size<br><strong id="matchingSize">0</strong></div>
+          <div class="kpi">Edges Removed<br><strong id="edgesRemoved">0</strong></div>
+          <div class="kpi">Approx Ratio<br><strong id="ratioText">-</strong></div>
+        </section>
+
+        <section class="history" style="margin-top: 10px;">
+          <h2 class="section-title">History (click row to jump)</h2>
+          <div style="max-height: 230px; overflow:auto;">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Action</th><th>Cover</th><th>Remaining Edges</th></tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const pseudocode = [
+      'C = empty set',
+      "E' = E(G)",
+      "while E' is not empty:",
+      '  pick any edge (u, v) from E\'',
+      '  C = C union {u, v}',
+      '  remove all edges incident to u or v from E\'',
+      'return C'
+    ];
+
+    const state = {
+      nodes: [0, 1, 2],
+      edges: [[0, 1], [1, 2], [2, 0]],
+      steps: [],
+      stepIndex: -1,
+      timer: null,
+      speed: 1,
+      status: 'Idle'
+    };
+
+    const dom = {
+      edgeInput: document.getElementById('edgeInput'),
+      edgeError: document.getElementById('edgeError'),
+      speed: document.getElementById('speed'),
+      speedLabel: document.getElementById('speedLabel'),
+      buildBtn: document.getElementById('buildBtn'),
+      stepBtn: document.getElementById('stepBtn'),
+      playBtn: document.getElementById('playBtn'),
+      pauseBtn: document.getElementById('pauseBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      addNodeBtn: document.getElementById('addNodeBtn'),
+      addEdgeBtn: document.getElementById('addEdgeBtn'),
+      edgeU: document.getElementById('edgeU'),
+      edgeV: document.getElementById('edgeV'),
+      stepCounter: document.getElementById('stepCounter'),
+      statusText: document.getElementById('statusText'),
+      coverSize: document.getElementById('coverSize'),
+      matchingSize: document.getElementById('matchingSize'),
+      edgesRemoved: document.getElementById('edgesRemoved'),
+      ratioText: document.getElementById('ratioText'),
+      code: document.getElementById('code'),
+      explainText: document.getElementById('explainText'),
+      historyBody: document.getElementById('historyBody'),
+      graphSvg: document.getElementById('graphSvg')
+    };
+
+    function renderCode(activeLine = -1) {
+      dom.code.innerHTML = '';
+      pseudocode.forEach((line, i) => {
+        const row = document.createElement('div');
+        row.className = `code-line ${activeLine === i + 1 ? 'active' : ''}`;
+        row.title = `Line ${i + 1}`;
+        row.innerHTML = `<span>${i + 1}.</span><span>${line}</span>`;
+        dom.code.appendChild(row);
+      });
+    }
+
+    function parseEdges(text) {
+      const raw = text.split(',').map(s => s.trim()).filter(Boolean);
+      if (raw.length === 0) {
+        return { ok: false, error: 'Graph must have at least one edge.' };
+      }
+      const edges = [];
+      let maxNode = 0;
+      const seen = new Set();
+      for (const token of raw) {
+        const m = token.match(/^(\d+)\s*[- ]\s*(\d+)$/);
+        if (!m) {
+          return { ok: false, error: `Invalid edge format: ${token}` };
+        }
+        const u = Number(m[1]);
+        const v = Number(m[2]);
+        if (u === v) {
+          return { ok: false, error: 'Self-loops are not allowed.' };
+        }
+        const a = Math.min(u, v);
+        const b = Math.max(u, v);
+        const key = `${a}-${b}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          edges.push([a, b]);
+        }
+        maxNode = Math.max(maxNode, a, b);
+      }
+      return { ok: true, edges, nodes: Array.from({ length: maxNode + 1 }, (_, i) => i) };
+    }
+
+    function updateInputValidation(ok, msg) {
+      dom.edgeInput.classList.toggle('invalid', !ok);
+      dom.edgeError.textContent = ok ? '' : msg;
+    }
+
+    function defaultPreset() {
+      applyPreset('triangle');
+    }
+
+    function applyPreset(name) {
+      const map = {
+        triangle: '0-1,1-2,2-0',
+        path: '0-1,1-2,2-3,3-4',
+        petersen: '0-1,1-2,2-3,3-4,4-0,5-7,7-9,9-6,6-8,8-5,0-5,1-6,2-7,3-8,4-9'
+      };
+      dom.edgeInput.value = map[name];
+      loadGraphFromInput();
+      buildSteps();
+    }
+
+    function loadGraphFromInput() {
+      const parsed = parseEdges(dom.edgeInput.value);
+      if (!parsed.ok) {
+        updateInputValidation(false, parsed.error);
+        defaultPreset();
+        return false;
+      }
+      updateInputValidation(true, '');
+      state.nodes = parsed.nodes;
+      state.edges = parsed.edges;
+      drawGraph();
+      return true;
+    }
+
+    function snapshot({ line, action, coverSet, remainingSet, pickedEdge, removedEdges, matching }) {
+      return {
+        line,
+        action,
+        cover: Array.from(coverSet).sort((a, b) => a - b),
+        remaining: Array.from(remainingSet),
+        pickedEdge,
+        removedEdges: removedEdges.slice(),
+        matching: matching.slice()
+      };
+    }
+
+    function buildSteps() {
+      stopPlayback();
+      const parsed = parseEdges(dom.edgeInput.value);
+      if (!parsed.ok) {
+        updateInputValidation(false, parsed.error);
+        defaultPreset();
+        return;
+      }
+      updateInputValidation(true, '');
+      state.nodes = parsed.nodes;
+      state.edges = parsed.edges;
+
+      const steps = [];
+      const cover = new Set();
+      const remaining = new Set(state.edges.map((_, i) => i));
+      const matching = [];
+      let removedCount = 0;
+
+      steps.push(snapshot({ line: 1, action: 'Initialize C = {}', coverSet: cover, remainingSet: remaining, pickedEdge: null, removedEdges: [], matching }));
+      steps.push(snapshot({ line: 2, action: `Copy ${state.edges.length} edges into E'`, coverSet: cover, remainingSet: remaining, pickedEdge: null, removedEdges: [], matching }));
+
+      while (remaining.size > 0) {
+        const first = [...remaining][0];
+        const [u, v] = state.edges[first];
+        matching.push([u, v]);
+        steps.push(snapshot({ line: 4, action: `Pick edge (${u}, ${v})`, coverSet: cover, remainingSet: remaining, pickedEdge: [u, v], removedEdges: [], matching }));
+
+        cover.add(u);
+        cover.add(v);
+        steps.push(snapshot({ line: 5, action: `Add ${u} and ${v} to cover`, coverSet: cover, remainingSet: remaining, pickedEdge: [u, v], removedEdges: [], matching }));
+
+        const removed = [];
+        [...remaining].forEach(idx => {
+          const [a, b] = state.edges[idx];
+          if (a === u || a === v || b === u || b === v) {
+            remaining.delete(idx);
+            removed.push(idx);
+          }
+        });
+        removedCount += removed.length;
+
+        steps.push(snapshot({ line: 6, action: `Remove ${removed.length} incident edge(s)`, coverSet: cover, remainingSet: remaining, pickedEdge: [u, v], removedEdges: removed, matching }));
+      }
+
+      steps.push(snapshot({ line: 7, action: 'Return cover C', coverSet: cover, remainingSet: new Set(), pickedEdge: null, removedEdges: [], matching }));
+
+      state.steps = steps;
+      state.stepIndex = 0;
+      state.status = 'Ready';
+      renderCurrentStep();
+      renderHistory();
+      dom.statusText.textContent = state.status;
+
+      const optLowerBound = matching.length;
+      const approx = cover.size;
+      dom.ratioText.textContent = optLowerBound ? `${(approx / optLowerBound).toFixed(2)}x lower-bound` : '-';
+      dom.edgesRemoved.textContent = String(removedCount);
+    }
+
+    function nodePositions() {
+      const n = Math.max(state.nodes.length, 1);
+      const cx = 350, cy = 190, r = Math.min(140, 220 - n * 1.5);
+      const pos = {};
+      state.nodes.forEach((node, i) => {
+        const angle = (2 * Math.PI * i) / n - Math.PI / 2;
+        pos[node] = { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+      });
+      return pos;
+    }
+
+    function drawGraph() {
+      const step = state.steps[state.stepIndex] || null;
+      const cover = new Set(step ? step.cover : []);
+      const remaining = new Set(step ? step.remaining : state.edges.map((_, i) => i));
+      const removed = new Set(step ? step.removedEdges : []);
+      const matchingEdges = (step ? step.matching : []).map(([a, b]) => `${Math.min(a, b)}-${Math.max(a, b)}`);
+      const picked = step && step.pickedEdge ? `${Math.min(step.pickedEdge[0], step.pickedEdge[1])}-${Math.max(step.pickedEdge[0], step.pickedEdge[1])}` : null;
+
+      const pos = nodePositions();
+      let svg = '';
+
+      state.edges.forEach(([u, v], idx) => {
+        const key = `${Math.min(u, v)}-${Math.max(u, v)}`;
+        let color = '#8b949e';
+        let width = 2;
+        let dash = '';
+        if (!remaining.has(idx) || removed.has(idx)) {
+          color = '#f85149';
+          dash = '6,4';
+        }
+        if (matchingEdges.includes(key)) {
+          color = '#bc8cff';
+          width = 3;
+          dash = '';
+        }
+        if (picked && key === picked) {
+          color = '#d29922';
+          width = 4;
+          dash = '';
+        }
+
+        svg += `<line x1="${pos[u].x}" y1="${pos[u].y}" x2="${pos[v].x}" y2="${pos[v].y}" stroke="${color}" stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ''} />`;
+      });
+
+      state.nodes.forEach(node => {
+        const inCover = cover.has(node);
+        const fill = inCover ? '#3fb950' : '#0f141b';
+        const stroke = inCover ? '#3fb950' : '#58a6ff';
+        svg += `<circle cx="${pos[node].x}" cy="${pos[node].y}" r="17" fill="${fill}" stroke="${stroke}" stroke-width="2" />`;
+        svg += `<text x="${pos[node].x}" y="${pos[node].y + 5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">${node}</text>`;
+      });
+
+      dom.graphSvg.innerHTML = svg;
+    }
+
+    function renderCurrentStep() {
+      if (state.steps.length === 0 || state.stepIndex < 0) {
+        dom.stepCounter.textContent = '0 / 0';
+        dom.explainText.textContent = 'Build steps to begin.';
+        renderCode();
+        drawGraph();
+        return;
+      }
+      const step = state.steps[state.stepIndex];
+      dom.stepCounter.textContent = `${state.stepIndex + 1} / ${state.steps.length}`;
+      dom.explainText.textContent = step.action;
+      dom.coverSize.textContent = String(step.cover.length);
+      dom.matchingSize.textContent = String(step.matching.length);
+      renderCode(step.line);
+      drawGraph();
+      dom.statusText.textContent = state.status;
+    }
+
+    function renderHistory() {
+      const recent = state.steps.slice(Math.max(0, state.steps.length - 30));
+      dom.historyBody.innerHTML = '';
+      recent.forEach((s, idx) => {
+        const realIndex = state.steps.length - recent.length + idx;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${realIndex + 1}</td><td>${s.action}</td><td>{${s.cover.join(', ')}}</td><td>${s.remaining.length}</td>`;
+        tr.addEventListener('click', () => {
+          state.stepIndex = realIndex;
+          state.status = 'Paused';
+          stopPlayback();
+          renderCurrentStep();
+        });
+        dom.historyBody.appendChild(tr);
+      });
+    }
+
+    function nextStep() {
+      if (state.steps.length === 0) return;
+      if (state.stepIndex < state.steps.length - 1) {
+        state.stepIndex += 1;
+        renderCurrentStep();
+      } else {
+        state.status = 'Done';
+        stopPlayback();
+        renderCurrentStep();
+      }
+    }
+
+    function play() {
+      if (state.steps.length === 0) return;
+      stopPlayback();
+      state.status = 'Playing';
+      renderCurrentStep();
+      state.timer = setInterval(() => {
+        if (state.stepIndex >= state.steps.length - 1) {
+          state.status = 'Done';
+          stopPlayback();
+          renderCurrentStep();
+          return;
+        }
+        nextStep();
+      }, Math.round(850 / state.speed));
+    }
+
+    function stopPlayback() {
+      if (state.timer) {
+        clearInterval(state.timer);
+        state.timer = null;
+      }
+    }
+
+    function resetPlayback() {
+      stopPlayback();
+      state.stepIndex = state.steps.length ? 0 : -1;
+      state.status = state.steps.length ? 'Ready' : 'Idle';
+      renderCurrentStep();
+    }
+
+    function addNode() {
+      const next = state.nodes.length ? Math.max(...state.nodes) + 1 : 0;
+      state.nodes.push(next);
+      dom.edgeInput.value = state.edges.map(([u, v]) => `${u}-${v}`).join(',');
+      drawGraph();
+    }
+
+    function addEdge() {
+      const u = Number(dom.edgeU.value);
+      const v = Number(dom.edgeV.value);
+      if (!Number.isInteger(u) || !Number.isInteger(v) || u < 0 || v < 0 || u === v) {
+        updateInputValidation(false, 'Add-edge inputs must be non-negative integers and u != v.');
+        return;
+      }
+      const a = Math.min(u, v), b = Math.max(u, v);
+      state.nodes = Array.from(new Set([...state.nodes, a, b])).sort((x, y) => x - y);
+      const key = `${a}-${b}`;
+      const edgeKeys = new Set(state.edges.map(([x, y]) => `${Math.min(x, y)}-${Math.max(x, y)}`));
+      if (!edgeKeys.has(key)) {
+        state.edges.push([a, b]);
+      }
+      dom.edgeInput.value = state.edges.map(([x, y]) => `${x}-${y}`).join(',');
+      updateInputValidation(true, '');
+      drawGraph();
+    }
+
+    dom.speed.addEventListener('input', () => {
+      state.speed = Number(dom.speed.value);
+      dom.speedLabel.textContent = `${state.speed.toFixed(2)}x`;
+      if (state.timer) play();
+    });
+
+    dom.buildBtn.addEventListener('click', () => {
+      buildSteps();
+    });
+
+    dom.stepBtn.addEventListener('click', () => {
+      if (state.status === 'Idle') buildSteps();
+      state.status = 'Paused';
+      nextStep();
+    });
+
+    dom.playBtn.addEventListener('click', play);
+
+    dom.pauseBtn.addEventListener('click', () => {
+      stopPlayback();
+      state.status = 'Paused';
+      renderCurrentStep();
+    });
+
+    dom.resetBtn.addEventListener('click', resetPlayback);
+    dom.addNodeBtn.addEventListener('click', addNode);
+    dom.addEdgeBtn.addEventListener('click', addEdge);
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const target = link.getAttribute('href');
+        resetPlayback();
+        window.location.href = target;
+      });
+    });
+
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) {
+        window.location.reload();
+      }
+    });
+
+    renderCode();
+    drawGraph();
+    buildSteps();
+  </script>
+</body>
+</html>
