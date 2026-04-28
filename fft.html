@@ -165,6 +165,10 @@
       background: #0d1117;
     }
 
+    svg * {
+      transition: opacity 200ms ease, transform 200ms ease, stroke 200ms ease, fill 200ms ease;
+    }
+
     #butterflySvg { height: 260px; }
     #circleSvg { height: 240px; }
 
@@ -309,7 +313,7 @@
 
           <div style="background:linear-gradient(135deg,rgba(106,169,255,0.08),rgba(199,125,255,0.06));border:1px solid rgba(106,169,255,0.18);border-radius:14px;padding:16px 20px;margin-bottom:18px;">
             <div style="font-weight:800;font-size:14px;color:#6aa9ff;margin-bottom:10px;">Learning Roadmap</div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;font-size:12px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;font-size:12px;">
               <a href="#fft-note-1" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(106,169,255,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
                 <b style="color:#6aa9ff;">1.</b> What problem are we solving?
               </a>
@@ -486,6 +490,7 @@
             <div class="box" style="margin-top:10px;">
               <h2 class="title">Unit Circle (Roots of Unity)</h2>
               <svg id="circleSvg" viewBox="0 0 320 240"></svg>
+              <p id="cancelText" class="muted" style="margin:8px 0 0;">Build steps to show cancellation pairs.</p>
             </div>
 
             <div class="box" style="margin-top:10px;">
@@ -541,6 +546,22 @@
       'return y'
     ];
 
+    const pseudocodeTips = [
+      'Define the recursive FFT routine.',
+      'Base case: size-1 DFT is the element itself.',
+      'Compute the primitive n-th root of unity.',
+      'Initialize the running twiddle factor.',
+      'Split coefficients with even indices.',
+      'Split coefficients with odd indices.',
+      'Recurse on even-indexed subproblem.',
+      'Recurse on odd-indexed subproblem.',
+      'Combine sub-results with butterflies.',
+      'Top output of butterfly (sum branch).',
+      'Bottom output of butterfly (difference branch).',
+      'Advance the twiddle factor.',
+      'Return the combined spectrum.'
+    ];
+
     const state = {
       steps: [],
       stepIndex: -1,
@@ -565,6 +586,7 @@
       statusText: document.getElementById('statusText'),
       butterflySvg: document.getElementById('butterflySvg'),
       circleSvg: document.getElementById('circleSvg'),
+      cancelText: document.getElementById('cancelText'),
       pipelineText: document.getElementById('pipelineText'),
       code: document.getElementById('code'),
       explainText: document.getElementById('explainText'),
@@ -833,7 +855,7 @@
       pseudocode.forEach((line, i) => {
         const row = document.createElement('div');
         row.className = `code-line ${active === i + 1 ? 'active' : ''}`;
-        row.title = `Line ${i + 1}`;
+        row.title = pseudocodeTips[i] || `Line ${i + 1}`;
         row.innerHTML = `<span>${i + 1}.</span><span>${line}</span>`;
         dom.code.appendChild(row);
       });
@@ -884,14 +906,18 @@
       const n = Math.max(2, state.n || 8);
       const cx = 160, cy = 120, r = 78;
       const active = step ? (step.rootIndex % n) : 0;
+      const hasOpposite = n % 2 === 0;
+      const opposite = hasOpposite ? (active + n / 2) % n : null;
       let svg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#30363d" stroke-width="2"/>`;
 
       for (let k = 0; k < n; k++) {
         const ang = -Math.PI / 2 + (2 * Math.PI * k) / n;
         const x = cx + r * Math.cos(ang);
         const y = cy + r * Math.sin(ang);
-        const color = k === active ? '#d29922' : '#58a6ff';
-        const rr = k === active ? 6 : 4;
+        let color = '#58a6ff';
+        let rr = 4;
+        if (k === active) { color = '#d29922'; rr = 6; }
+        if (hasOpposite && k === opposite) { color = '#f85149'; rr = 6; }
         svg += `<circle cx="${x}" cy="${y}" r="${rr}" fill="${color}"/>`;
         if (k % Math.max(1, n / 8) === 0) {
           svg += `<text x="${x + 7}" y="${y - 6}" font-size="10" fill="#8b949e">ω^${k}</text>`;
@@ -899,6 +925,12 @@
       }
 
       svg += `<line x1="${cx}" y1="${cy}" x2="${cx + r * Math.cos(-Math.PI / 2 + (2 * Math.PI * active) / n)}" y2="${cy + r * Math.sin(-Math.PI / 2 + (2 * Math.PI * active) / n)}" stroke="#d29922" stroke-width="2"/>`;
+      if (hasOpposite) {
+        svg += `<line x1="${cx}" y1="${cy}" x2="${cx + r * Math.cos(-Math.PI / 2 + (2 * Math.PI * opposite) / n)}" y2="${cy + r * Math.sin(-Math.PI / 2 + (2 * Math.PI * opposite) / n)}" stroke="#f85149" stroke-width="2"/>`;
+        dom.cancelText.textContent = `Cancellation: ω^${active} + ω^${opposite} = 0 (opposite points on unit circle).`;
+      } else {
+        dom.cancelText.textContent = 'Cancellation pairs require even n (opposite roots).';
+      }
       dom.circleSvg.innerHTML = svg;
     }
 

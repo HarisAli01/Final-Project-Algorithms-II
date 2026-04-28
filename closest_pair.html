@@ -178,6 +178,10 @@
       background: #0d1117;
     }
 
+    svg * {
+      transition: opacity 200ms ease, transform 200ms ease, stroke 200ms ease, fill 200ms ease;
+    }
+
     .code-line {
       display: grid;
       grid-template-columns: 26px 1fr;
@@ -325,7 +329,7 @@
 
           <div style="background:linear-gradient(135deg,rgba(106,169,255,0.08),rgba(199,125,255,0.06));border:1px solid rgba(106,169,255,0.18);border-radius:14px;padding:16px 20px;margin-bottom:18px;">
             <div style="font-weight:800;font-size:14px;color:#6aa9ff;margin-bottom:10px;">Learning Roadmap</div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;font-size:12px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;font-size:12px;">
               <a href="#cp-note-1" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(106,169,255,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
                 <b style="color:#6aa9ff;">1.</b> Sorting by x-coord
               </a>
@@ -550,6 +554,23 @@
       'return delta'
     ];
 
+    const pseudocodeTips = [
+      'Pre-sort points by x to enable clean splitting.',
+      'Call the recursive divide-and-conquer routine.',
+      'Base case: brute-force all pairs.',
+      'Choose median index for split.',
+      'Record the x-coordinate of the split.',
+      'Solve left half recursively.',
+      'Solve right half recursively.',
+      'Take the smaller of the two deltas.',
+      'Collect points within delta of split line.',
+      'Sort strip points by y for bounded checks.',
+      'Scan each strip point.',
+      'Compare with up to 7 following points.',
+      'Improve delta if a closer pair is found.',
+      'Return the best delta upward.'
+    ];
+
     const state = {
       points: [],
       steps: [],
@@ -620,7 +641,7 @@
       pseudocode.forEach((line, i) => {
         const row = document.createElement('div');
         row.className = `code-line ${active === i + 1 ? 'active' : ''}`;
-        row.title = `Line ${i + 1}`;
+        row.title = pseudocodeTips[i] || `Line ${i + 1}`;
         row.innerHTML = `<span>${i + 1}.</span><span>${line}</span>`;
         dom.code.appendChild(row);
       });

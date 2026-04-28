@@ -59,8 +59,9 @@
     }
 
     .course {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
       gap: 12px;
       margin-top: 16px;
     }
@@ -69,9 +70,10 @@
       background: rgba(13, 17, 23, 0.8);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 10px 14px;
       color: var(--muted);
       font-size: 0.95rem;
+      white-space: nowrap;
     }
 
     .cards {

@@ -252,6 +252,10 @@
       background: #0d1117;
     }
 
+    svg * {
+      transition: opacity 200ms ease, transform 200ms ease, stroke 200ms ease, fill 200ms ease;
+    }
+
     .code-line {
       display: grid;
       grid-template-columns: 26px 1fr;
@@ -400,7 +404,7 @@
 
           <div style="background:linear-gradient(135deg,rgba(106,169,255,0.08),rgba(199,125,255,0.06));border:1px solid rgba(106,169,255,0.18);border-radius:14px;padding:16px 20px;margin-bottom:18px;">
             <div style="font-weight:800;font-size:14px;color:#6aa9ff;margin-bottom:10px;">Learning Roadmap</div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;font-size:12px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;font-size:12px;">
               <a href="#vc-note-1" style="text-decoration:none;color:var(--text);padding:8px 12px;background:rgba(0,0,0,0.15);border-radius:10px;border:1px solid rgba(255,255,255,0.08);transition:all .15s;" onmouseover="this.style.borderColor='rgba(106,169,255,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
                 <b style="color:#6aa9ff;">1.</b> Choosing an edge
               </a>
@@ -599,7 +603,7 @@
           <div class="kpi">Cover Size<br><strong id="coverSize">0</strong></div>
           <div class="kpi">Matching Size<br><strong id="matchingSize">0</strong></div>
           <div class="kpi">Edges Removed<br><strong id="edgesRemoved">0</strong></div>
-          <div class="kpi">Approx Ratio<br><strong id="ratioText">-</strong></div>
+          <div class="kpi">Approx vs OPT<br><strong id="ratioText">-</strong></div>
         </section>
 
         <section class="history" style="margin-top: 10px;">
@@ -626,6 +630,16 @@
       '  C = C union {u, v}',
       '  remove all edges incident to u or v from E\'',
       'return C'
+    ];
+
+    const pseudocodeTips = [
+      'Initialize the cover as empty.',
+      'Copy all edges into a working set.',
+      'Repeat until all edges are covered.',
+      'Select any remaining edge.',
+      'Add both endpoints to the cover.',
+      'Remove edges incident to chosen vertices.',
+      'Return the computed vertex cover.'
     ];
 
     const state = {
@@ -669,7 +683,7 @@
       pseudocode.forEach((line, i) => {
         const row = document.createElement('div');
         row.className = `code-line ${activeLine === i + 1 ? 'active' : ''}`;
-        row.title = `Line ${i + 1}`;
+        row.title = pseudocodeTips[i] || `Line ${i + 1}`;
         row.innerHTML = `<span>${i + 1}.</span><span>${line}</span>`;
         dom.code.appendChild(row);
       });
@@ -703,6 +717,29 @@
         maxNode = Math.max(maxNode, a, b);
       }
       return { ok: true, edges, nodes: Array.from({ length: maxNode + 1 }, (_, i) => i) };
+    }
+
+    function exactVertexCover(nodes, edges) {
+      if (nodes.length > 10) return null;
+      const idx = new Map(nodes.map((n, i) => [n, i]));
+      const m = nodes.length;
+      let best = Infinity;
+      const total = 1 << m;
+      for (let mask = 0; mask < total; mask++) {
+        const bits = mask.toString(2).split('0').join('').length;
+        if (bits >= best) continue;
+        let ok = true;
+        for (const [u, v] of edges) {
+          const iu = idx.get(u);
+          const iv = idx.get(v);
+          if (((mask >> iu) & 1) === 0 && ((mask >> iv) & 1) === 0) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) best = bits;
+      }
+      return Number.isFinite(best) ? best : null;
     }
 
     function updateInputValidation(ok, msg) {
@@ -809,7 +846,15 @@
 
       const optLowerBound = matching.length;
       const approx = cover.size;
-      dom.ratioText.textContent = optLowerBound ? `${(approx / optLowerBound).toFixed(2)}x lower-bound` : '-';
+      const optExact = exactVertexCover(state.nodes, state.edges);
+      if (Number.isFinite(optExact) && optExact !== null) {
+        const ratio = optExact > 0 ? (approx / optExact).toFixed(2) : '1.00';
+        dom.ratioText.textContent = `approx ${approx}, opt ${optExact} (x${ratio})`;
+      } else if (optLowerBound) {
+        dom.ratioText.textContent = `${(approx / optLowerBound).toFixed(2)}x lower-bound`;
+      } else {
+        dom.ratioText.textContent = '-';
+      }
       dom.edgesRemoved.textContent = String(removedCount);
     }
 
