@@ -233,7 +233,7 @@
 
     .viz-wrap {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1fr;
       gap: 10px;
     }
 
@@ -246,14 +246,14 @@
 
     svg {
       width: 100%;
-      height: 380px;
+      height: 500px;
       border: 1px solid var(--line);
       border-radius: 8px;
       background: #0d1117;
     }
 
     svg * {
-      transition: opacity 200ms ease, transform 200ms ease, stroke 200ms ease, fill 200ms ease;
+      transition: opacity 250ms ease, transform 250ms ease, stroke 250ms ease, fill 250ms ease, d 250ms ease;
     }
 
     .code-line {
@@ -262,8 +262,9 @@
       gap: 8px;
       border-radius: 6px;
       padding: 4px 6px;
+      margin-bottom: 4px;
       font-family: Consolas, 'Courier New', monospace;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: #b7c0c8;
       margin-bottom: 4px;
       transition: background 0.2s ease;
@@ -586,7 +587,7 @@
         <div class="viz-wrap">
           <section class="viz-box">
             <h2 class="section-title">Graph Visualization</h2>
-            <svg id="graphSvg" viewBox="0 0 700 380"></svg>
+            <svg id="graphSvg" viewBox="20 20 660 340"></svg>
           </section>
 
           <section class="code-box">
@@ -907,8 +908,8 @@
         const inCover = cover.has(node);
         const fill = inCover ? '#3fb950' : '#0f141b';
         const stroke = inCover ? '#3fb950' : '#58a6ff';
-        svg += `<circle cx="${pos[node].x}" cy="${pos[node].y}" r="17" fill="${fill}" stroke="${stroke}" stroke-width="2" />`;
-        svg += `<text x="${pos[node].x}" y="${pos[node].y + 5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">${node}</text>`;
+        svg += `<circle cx="${pos[node].x}" cy="${pos[node].y}" r="30" fill="${fill}" stroke="${stroke}" stroke-width="4" />`;
+        svg += `<text x="${pos[node].x}" y="${pos[node].y + 7}" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">${node}</text>`;
       });
 
       dom.graphSvg.innerHTML = svg;

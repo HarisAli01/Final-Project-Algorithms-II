@@ -157,19 +157,19 @@
     .legend { margin-top: 8px; display: grid; gap: 4px; font-size: 0.86rem; }
     .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
 
-    .main-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 10px; }
+    .main-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .box { padding: 10px; background: #0f141b; }
 
     svg {
       width: 100%;
-      height: 260px;
-      border: 1px solid var(--line);
+      height: 480px;
       border-radius: 8px;
+      border: 1px solid var(--line);
       background: #0d1117;
     }
 
     svg * {
-      transition: opacity 200ms ease, transform 200ms ease, stroke 200ms ease, fill 200ms ease;
+      transition: opacity 250ms ease, transform 250ms ease, stroke 250ms ease, fill 250ms ease, d 250ms ease;
     }
 
     .code-line {
@@ -488,13 +488,23 @@
           <strong>Modular Exponentiation:</strong> O(log exponent)
         </div>
 
+        <section class="box" style="margin-top:10px;">
+          <h2 class="title">History (click row to jump)</h2>
+          <div style="max-height: 220px; overflow:auto;">
+            <table>
+              <thead><tr><th>#</th><th>Action</th><th>Line</th><th>Status</th></tr></thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </section>
+
       </aside>
 
       <main class="panel">
         <div class="main-grid">
           <section class="box">
             <h2 class="title">Key Generation Flow</h2>
-            <svg id="flowSvg" viewBox="0 0 700 260"></svg>
+            <svg id="flowSvg" viewBox="20 10 660 240"></svg>
 
             <div class="box" style="margin-top:10px;">
               <h2 class="title">Extended Euclidean Table</h2>
@@ -533,15 +543,7 @@
           <div class="kpi">Modexp Steps<br><strong id="modexpSteps">0</strong></div>
         </section>
 
-        <section class="box" style="margin-top:10px;">
-          <h2 class="title">History (click row to jump)</h2>
-          <div style="max-height: 220px; overflow:auto;">
-            <table>
-              <thead><tr><th>#</th><th>Action</th><th>Line</th><th>Status</th></tr></thead>
-              <tbody id="historyBody"></tbody>
-            </table>
-          </div>
-        </section>
+        
       </main>
     </div>
   </div>
