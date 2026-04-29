@@ -298,6 +298,17 @@
     tbody tr { cursor: pointer; }
     tbody tr:hover { background: rgba(88, 166, 255, 0.12); }
 
+    .history-table-wrapper {
+      max-height: 350px;
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #0f141b;
+    }
+
+    .history-table-wrapper table { margin: 0; }
+    .history-table-wrapper thead { position: sticky; top: 0; background: #161b22; }
+
     details { margin-top: 10px; }
     summary { cursor: pointer; color: #fff; font-weight: 600; }
 
@@ -607,13 +618,11 @@
           <div class="kpi">Approx vs OPT<br><strong id="ratioText">-</strong></div>
         </section>
 
-        <section class="history" style="margin-top: 10px;">
-          <h2 class="section-title">History (click row to jump)</h2>
-          <div style="max-height: 230px; overflow:auto;">
+        <section class="box" style="margin-top:10px;">
+          <h2 class="title">History (click row to jump)</h2>
+          <div class="history-table-wrapper" id="historyContainer">
             <table>
-              <thead>
-                <tr><th>#</th><th>Action</th><th>Cover</th><th>Remaining Edges</th></tr>
-              </thead>
+              <thead><tr><th>#</th><th>Action</th><th>Selected</th><th>Remaining</th></tr></thead>
               <tbody id="historyBody"></tbody>
             </table>
           </div>
@@ -676,6 +685,7 @@
       code: document.getElementById('code'),
       explainText: document.getElementById('explainText'),
       historyBody: document.getElementById('historyBody'),
+      historyContainer: document.getElementById('historyContainer'),
       graphSvg: document.getElementById('graphSvg')
     };
 
@@ -934,20 +944,22 @@
     }
 
     function renderHistory() {
-      const recent = state.steps.slice(Math.max(0, state.steps.length - 30));
       dom.historyBody.innerHTML = '';
-      recent.forEach((s, idx) => {
-        const realIndex = state.steps.length - recent.length + idx;
+      state.steps.forEach((s, idx) => {
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${realIndex + 1}</td><td>${s.action}</td><td>{${s.cover.join(', ')}}</td><td>${s.remaining.length}</td>`;
+        tr.innerHTML = `<td>${idx + 1}</td><td>${s.action}</td><td>{${s.cover.join(', ')}}</td><td>${s.remaining.length}</td>`;
         tr.addEventListener('click', () => {
-          state.stepIndex = realIndex;
+          state.stepIndex = idx;
           state.status = 'Paused';
           stopPlayback();
           renderCurrentStep();
         });
         dom.historyBody.appendChild(tr);
       });
+      // Auto-scroll to bottom
+      setTimeout(() => {
+        dom.historyContainer.scrollTop = dom.historyContainer.scrollHeight;
+      }, 0);
     }
 
     function nextStep() {

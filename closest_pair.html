@@ -222,6 +222,17 @@
     tbody tr { cursor: pointer; }
     tbody tr:hover { background: rgba(88, 166, 255, 0.12); }
 
+    .history-table-wrapper {
+      max-height: 350px;
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #0f141b;
+    }
+
+    .history-table-wrapper table { margin: 0; }
+    .history-table-wrapper thead { position: sticky; top: 0; background: #161b22; }
+
     details { margin-top: 10px; padding: 10px; }
     summary { cursor: pointer; color: #fff; font-weight: 600; }
 
@@ -495,9 +506,9 @@
 
         <section class="box" style="margin-top:10px;">
           <h2 class="title">History (click row to jump)</h2>
-          <div style="max-height: 230px; overflow:auto;">
+          <div class="history-table-wrapper" id="historyContainer">
             <table>
-              <thead><tr><th>#</th><th>Action</th><th>δ</th><th>Active Points</th></tr></thead>
+              <thead><tr><th>#</th><th>Action</th><th>Distance</th><th>Points</th></tr></thead>
               <tbody id="historyBody"></tbody>
             </table>
           </div>
@@ -602,7 +613,8 @@
       recCount: document.getElementById('recCount'),
       stripCount: document.getElementById('stripCount'),
       deltaText: document.getElementById('deltaText'),
-      historyBody: document.getElementById('historyBody')
+      historyBody: document.getElementById('historyBody'),
+      historyContainer: document.getElementById('historyContainer')
     };
 
     function dist(a, b) {
@@ -1006,20 +1018,22 @@
     }
 
     function renderHistory() {
-      const recent = state.steps.slice(Math.max(0, state.steps.length - 30));
       dom.historyBody.innerHTML = '';
-      recent.forEach((s, i) => {
-        const real = state.steps.length - recent.length + i;
+      state.steps.forEach((s, i) => {
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${real + 1}</td><td>${s.action}</td><td>${Number.isFinite(s.delta) ? s.delta.toFixed(3) : '-'}</td><td>${s.activeIds.length}</td>`;
+        tr.innerHTML = `<td>${i + 1}</td><td>${s.action}</td><td>${Number.isFinite(s.delta) ? s.delta.toFixed(3) : '-'}</td><td>${s.activeIds.length}</td>`;
         tr.addEventListener('click', () => {
-          state.stepIndex = real;
+          state.stepIndex = i;
           state.status = 'Paused';
           stop();
           renderCurrentStep();
         });
         dom.historyBody.appendChild(tr);
       });
+      // Auto-scroll to bottom
+      setTimeout(() => {
+        dom.historyContainer.scrollTop = dom.historyContainer.scrollHeight;
+      }, 0);
     }
 
     function renderCurrentStep() {

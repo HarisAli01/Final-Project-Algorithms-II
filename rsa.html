@@ -197,6 +197,17 @@
     tbody tr { cursor: pointer; }
     tbody tr:hover { background: rgba(88, 166, 255, 0.12); }
 
+    .history-table-wrapper {
+      max-height: 350px;
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #0f141b;
+    }
+
+    .history-table-wrapper table { margin: 0; }
+    .history-table-wrapper thead { position: sticky; top: 0; background: #161b22; }
+
     .stats {
       margin-top: 10px;
       display: grid;
@@ -490,7 +501,7 @@
 
         <section class="box" style="margin-top:10px;">
           <h2 class="title">History (click row to jump)</h2>
-          <div style="max-height: 220px; overflow:auto;">
+          <div class="history-table-wrapper" id="historyContainer">
             <table>
               <thead><tr><th>#</th><th>Action</th><th>Line</th><th>Status</th></tr></thead>
               <tbody id="historyBody"></tbody>
@@ -614,7 +625,8 @@
       edText: document.getElementById('edText'),
       gcdIter: document.getElementById('gcdIter'),
       modexpSteps: document.getElementById('modexpSteps'),
-      historyBody: document.getElementById('historyBody')
+      historyBody: document.getElementById('historyBody'),
+      historyContainer: document.getElementById('historyContainer')
     };
 
     function isPrime(n) {
@@ -873,20 +885,22 @@
     }
 
     function renderHistory() {
-      const recent = state.steps.slice(Math.max(0, state.steps.length - 30));
       dom.historyBody.innerHTML = '';
-      recent.forEach((s, i) => {
-        const real = state.steps.length - recent.length + i;
+      state.steps.forEach((s, i) => {
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${real + 1}</td><td>${s.action}</td><td>${s.line}</td><td>${s.status}</td>`;
+        tr.innerHTML = `<td>${i + 1}</td><td>${s.action}</td><td>${s.line}</td><td>${s.status}</td>`;
         tr.addEventListener('click', () => {
-          state.stepIndex = real;
+          state.stepIndex = i;
           state.status = 'Paused';
           stop();
           renderCurrentStep();
         });
         dom.historyBody.appendChild(tr);
       });
+      // Auto-scroll to bottom
+      setTimeout(() => {
+        dom.historyContainer.scrollTop = dom.historyContainer.scrollHeight;
+      }, 0);
     }
 
     function renderCurrentStep() {
